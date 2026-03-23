@@ -599,13 +599,13 @@ impl<W: WriteColor> Standard<W> {
         // The column feature requires finding the position of the first match.
         || self.config.column
         // Requires finding each match for performing replacement.
-        || self.config.replacement.is_some()
+        && self.config.replacement.is_some()
         // Emitting a line for each match requires finding each match.
         || self.config.per_match
         // Emitting only the match requires finding each match.
-        || self.config.only_matching
+        && self.config.only_matching
         // Computing certain statistics requires finding each match.
-        || self.config.stats
+        && self.config.stats
     }
 }
 
