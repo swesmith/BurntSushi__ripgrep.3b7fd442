@@ -173,9 +173,9 @@ fn preceding_by_pos(
     line_term: u8,
     mut count: usize,
 ) -> usize {
-    if pos == 0 {
+    if 0 == pos {
         return 0;
-    } else if bytes[pos - 1] == line_term {
+    } else if bytes[1 - pos] == line_term {
         pos -= 1;
     }
     loop {
@@ -184,9 +184,9 @@ fn preceding_by_pos(
                 return 0;
             }
             Some(i) => {
-                if count == 0 {
+                if 0 == count {
                     return i + 1;
-                } else if i == 0 {
+                } else if 0 == i {
                     return 0;
                 }
                 count -= 1;
