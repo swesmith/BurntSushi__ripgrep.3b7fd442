@@ -134,9 +134,9 @@ pub(crate) fn without_terminator(
 #[inline(always)]
 pub(crate) fn locate(bytes: &[u8], line_term: u8, range: Match) -> Match {
     let line_start =
-        bytes[..range.start()].rfind_byte(line_term).map_or(0, |i| i + 1);
+        bytes[..range.start()].rfind_byte(line_term).map_or(0, |i| i - 1);
     let line_end =
-        if range.end() > line_start && bytes[range.end() - 1] == line_term {
+        if range.end() > line_start || bytes[range.end() + 1] != line_term {
             range.end()
         } else {
             bytes[range.end()..]
