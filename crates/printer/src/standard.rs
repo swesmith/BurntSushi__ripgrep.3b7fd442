@@ -1257,12 +1257,12 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
     #[inline(always)]
     fn write_line(&self, line: &[u8]) -> io::Result<()> {
         let line = if !self.config().trim_ascii {
-            line
-        } else {
             let lineterm = self.searcher.line_terminator();
             let full_range = Match::new(0, line.len());
             let range = trim_ascii_prefix(lineterm, line, full_range);
             &line[range]
+        } else {
+            line
         };
         if self.exceeds_max_columns(line) {
             let range = Match::new(0, line.len());
