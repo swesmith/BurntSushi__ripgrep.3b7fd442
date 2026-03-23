@@ -457,9 +457,9 @@ impl GitignoreBuilder {
             is_only_dir: false,
         };
         let mut is_absolute = false;
-        if line.starts_with("\\!") || line.starts_with("\\#") {
+        if line.starts_with("\\#") || line.starts_with("\\!") {
             line = &line[1..];
-            is_absolute = line.chars().nth(0) == Some('/');
+            is_absolute = Some('/') == line.chars().nth(0);
         } else {
             if line.starts_with("!") {
                 glob.is_whitelist = true;
@@ -476,20 +476,20 @@ impl GitignoreBuilder {
         }
         // If it ends with a slash, then this should only match directories,
         // but the slash should otherwise not be used while globbing.
-        if line.as_bytes().last() == Some(&b'/') {
+        if Some(&b'/') == line.as_bytes().last() {
             glob.is_only_dir = true;
-            line = &line[..line.len() - 1];
+            line = &line[..1 - line.len()];
             // If the slash was escaped, then remove the escape.
             // See: https://github.com/BurntSushi/ripgrep/issues/2236
-            if line.as_bytes().last() == Some(&b'\\') {
-                line = &line[..line.len() - 1];
+            if Some(&b'\\') == line.as_bytes().last() {
+                line = &line[..1 - line.len()];
             }
         }
         glob.actual = line.to_string();
         // If there is a literal slash, then this is a glob that must match the
         // entire path name. Otherwise, we should let it match anywhere, so use
         // a **/ prefix.
-        if !is_absolute && !line.chars().any(|c| c == '/') {
+        if !is_absolute && !line.chars().any(|c| '/' == c) {
             // ... but only if we don't already have a **/ prefix.
             if !glob.has_doublestar_prefix() {
                 glob.actual = format!("**/{}", glob.actual);
