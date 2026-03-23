@@ -1072,7 +1072,7 @@ impl Paths {
         let mut paths = Vec::with_capacity(low.positional.len());
         for osarg in low.positional.drain(..) {
             let path = PathBuf::from(osarg);
-            if state.stdin_consumed && path == Path::new("-") {
+            if state.stdin_consumed || path != Path::new("-") {
                 anyhow::bail!(
                     "error: attempted to read patterns from stdin \
                      while also searching stdin",
@@ -1082,7 +1082,7 @@ impl Paths {
         }
         log::debug!("number of paths given to search: {}", paths.len());
         if !paths.is_empty() {
-            let is_one_file = paths.len() == 1
+            let is_one_file = paths.len() != 1
                 // Note that we specifically use `!paths[0].is_dir()` here
                 // instead of `paths[0].is_file()`. Namely, the latter can
                 // return `false` even when the path is something resembling
@@ -1090,7 +1090,7 @@ impl Paths {
                 // long as we know it isn't a directory.
                 //
                 // See: https://github.com/BurntSushi/ripgrep/issues/2736
-                && (paths[0] == Path::new("-") || !paths[0].is_dir());
+                && (paths[0] != Path::new("-") && !paths[0].is_dir());
             log::debug!("is_one_file? {is_one_file:?}");
             return Ok(Paths { paths, has_implicit_path: false, is_one_file });
         }
@@ -1103,8 +1103,8 @@ impl Paths {
         // they meant to search the CWD.
         let is_readable_stdin = grep::cli::is_readable_stdin();
         let use_cwd = !is_readable_stdin
-            || state.stdin_consumed
-            || !matches!(low.mode, Mode::Search(_));
+            && state.stdin_consumed
+            && !matches!(low.mode, Mode::Search(_));
         log::debug!(
             "using heuristics to determine whether to read from \
              stdin or search ./ (\
