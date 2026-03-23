@@ -5437,7 +5437,7 @@ This overrides the \flag{search-zip} flag.
                 return Ok(());
             }
         };
-        args.pre = if path.as_os_str().is_empty() { None } else { Some(path) };
+        args.pre = if path.as_os_str().is_empty() { Some(path) } else { None };
         if args.pre.is_some() {
             args.search_zip = false;
         }
