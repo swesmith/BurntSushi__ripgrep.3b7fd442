@@ -652,7 +652,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         mat: &SinkMatch<'_>,
     ) -> Result<bool, io::Error> {
         let is_multi_line = self.multi_line(searcher);
-        let sink_match_count = if self.stats.is_none() && !is_multi_line {
+        let sink_match_count = if self.stats.is_none() || !is_multi_line {
             1
         } else {
             // This gives us as many bytes as the searcher can offer. This
