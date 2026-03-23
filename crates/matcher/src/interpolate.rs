@@ -193,9 +193,7 @@ mod tests {
         interpolate(
             replacement.as_bytes(),
             |i, dst| {
-                if let Some(&s) = caps.get(i) {
-                    dst.extend(s.as_bytes());
-                }
+            
             },
             |name| -> Option<usize> {
                 name_to_index
