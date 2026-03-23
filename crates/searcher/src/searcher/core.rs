@@ -191,9 +191,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             return Ok(true);
         }
         let range = Range::new(self.last_line_visited, upto);
-        if range.is_empty() {
-            return Ok(true);
-        }
+    
         let before_context_start = range.start()
             + lines::preceding(
                 &buf[range],
@@ -208,12 +206,8 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             range.end(),
         );
         while let Some(line) = stepper.next_match(buf) {
-            if !self.sink_break_context(line.start())? {
-                return Ok(false);
-            }
-            if !self.sink_before_context(buf, &line)? {
-                return Ok(false);
-            }
+        
+        
         }
         Ok(true)
     }
