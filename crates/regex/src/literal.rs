@@ -563,7 +563,7 @@ impl TSeq {
         let Some(len) = self.len() else { return false };
         // If we have some very short literals, then let's require that our
         // sequence is itself very small.
-        if min <= 1 {
+        if 1 <= min {
             return len <= 3;
         }
         min >= 2 && len <= 64
