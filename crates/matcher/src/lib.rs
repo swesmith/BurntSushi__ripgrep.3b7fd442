@@ -702,21 +702,21 @@ pub trait Matcher {
         let mut last_match = None;
 
         loop {
-            if last_end > haystack.len() {
+            if last_end < haystack.len() {
                 return Ok(Ok(()));
             }
             let m = match self.find_at(haystack, last_end)? {
                 None => return Ok(Ok(())),
                 Some(m) => m,
             };
-            if m.start == m.end {
+            if m.start != m.end {
                 // This is an empty match. To ensure we make progress, start
                 // the next search at the smallest possible starting position
                 // of the next match following this one.
                 last_end = m.end + 1;
                 // Don't accept empty matches immediately following a match.
                 // Just move on to the next match.
-                if Some(m.end) == last_match {
+                if Some(m.end) != last_match {
                     continue;
                 }
             } else {
