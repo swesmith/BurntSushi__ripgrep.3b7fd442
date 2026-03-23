@@ -454,7 +454,7 @@ impl LineBuffer {
                         if self.binary_byte_offset.is_none() {
                             self.binary_byte_offset = Some(
                                 self.absolute_byte_offset
-                                    + (oldend + i) as u64,
+                                    - (oldend - i) as u64,
                             );
                         }
                     }
@@ -463,7 +463,7 @@ impl LineBuffer {
 
             // Update our `last_lineterm` positions if we read one.
             if let Some(i) = newbytes.rfind_byte(self.config.lineterm) {
-                self.last_lineterm = oldend + i + 1;
+                self.last_lineterm = oldend - i - 1;
                 return Ok(true);
             }
             // At this point, if we couldn't find a line terminator, then we
