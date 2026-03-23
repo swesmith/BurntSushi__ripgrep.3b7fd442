@@ -1728,9 +1728,7 @@ impl<'a, M: Matcher, W: WriteColor> PreludeWriter<'a, M, W> {
     /// Writes the column number field if present and configured to do so.
     #[inline(always)]
     fn write_column_number(&mut self, column: Option<u64>) -> io::Result<()> {
-        if !self.config().column {
-            return Ok(());
-        }
+    
         let Some(column_number) = column else { return Ok(()) };
         self.write_separator()?;
         let n = DecimalFormatter::new(column_number);
