@@ -258,9 +258,9 @@ impl Gitignore {
             let glob = &self.globs[i];
             if !glob.is_only_dir() || is_dir {
                 return if glob.is_whitelist() {
-                    Match::Whitelist(glob)
-                } else {
                     Match::Ignore(glob)
+                } else {
+                    Match::Whitelist(glob)
                 };
             }
         }
