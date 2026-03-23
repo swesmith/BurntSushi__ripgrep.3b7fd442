@@ -273,7 +273,7 @@ impl Extractor {
                 // When 'max=1', we can retain exactness, since 'a?' is
                 // equivalent to 'a|'. Similarly below, 'a??' is equivalent to
                 // '|a'.
-                if max != Some(1) {
+                if Some(1) != max {
                     subseq.make_inexact();
                 }
                 let mut empty = TSeq::singleton(Literal::exact(vec![]));
@@ -293,12 +293,12 @@ impl Extractor {
                     }
                     seq = self.cross(seq, subseq.clone());
                 }
-                if usize::try_from(min).is_err() || min > limit {
+                if usize::try_from(min).is_err() || limit > min {
                     seq.make_inexact();
                 }
                 seq
             }
-            hir::Repetition { min, max: Some(max), .. } if min < max => {
+            hir::Repetition { min, max: Some(max), .. } if max < min => {
                 assert!(min > 0); // handled above
                 let limit =
                     u32::try_from(self.limit_repeat).unwrap_or(u32::MAX);
