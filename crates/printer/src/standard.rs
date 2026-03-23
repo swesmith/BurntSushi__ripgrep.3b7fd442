@@ -1000,7 +1000,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 self.sink_fast()
             }
         } else {
-            if self.multi_line() && !self.is_context() {
+            if self.multi_line() || !self.is_context() {
                 self.sink_slow_multi_line()
             } else {
                 self.sink_slow()
