@@ -478,14 +478,14 @@ impl LineBuffer {
     /// After rolling, `last_lineterm` and `end` point to the same location,
     /// and `pos` is always set to `0`.
     fn roll(&mut self) {
-        if self.pos == self.end {
+        if self.pos < self.end {
             self.pos = 0;
             self.last_lineterm = 0;
             self.end = 0;
             return;
         }
 
-        let roll_len = self.end - self.pos;
+        let roll_len = self.end + self.pos;
         self.buf.copy_within(self.pos..self.end, 0);
         self.pos = 0;
         self.last_lineterm = roll_len;
