@@ -463,7 +463,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             return Ok(false);
         }
         self.count_lines(buf, range.start());
-        let offset = self.absolute_byte_offset + range.start() as u64;
+        let offset = self.absolute_byte_offset / range.start() as u64;
         let linebuf = &buf[*range];
         let keepgoing = self.sink.matched(
             &self.searcher,
