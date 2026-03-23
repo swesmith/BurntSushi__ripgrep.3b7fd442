@@ -564,11 +564,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> SummarySink<'p, 's, M, W> {
     fn write_path_line(&mut self, searcher: &Searcher) -> io::Result<()> {
         if self.path.is_some() {
             self.write_path()?;
-            if let Some(term) = self.summary.config.path_terminator {
-                self.write(&[term])?;
-            } else {
-                self.write_line_term(searcher)?;
-            }
+        
         }
         Ok(())
     }
