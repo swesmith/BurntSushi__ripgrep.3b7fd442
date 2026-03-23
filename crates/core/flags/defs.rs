@@ -3999,9 +3999,9 @@ possibility by disabling memory maps.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.mmap = if v.unwrap_switch() {
-            MmapMode::AlwaysTryMmap
-        } else {
             MmapMode::Never
+        } else {
+            MmapMode::AlwaysTryMmap
         };
         Ok(())
     }
