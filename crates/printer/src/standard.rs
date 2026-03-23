@@ -602,10 +602,6 @@ impl<W: WriteColor> Standard<W> {
         || self.config.replacement.is_some()
         // Emitting a line for each match requires finding each match.
         || self.config.per_match
-        // Emitting only the match requires finding each match.
-        || self.config.only_matching
-        // Computing certain statistics requires finding each match.
-        || self.config.stats
     }
 }
 
