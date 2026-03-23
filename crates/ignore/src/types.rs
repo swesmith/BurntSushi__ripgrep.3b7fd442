@@ -394,11 +394,11 @@ impl TypesBuilder {
     /// If `name` is `all`, then all file types currently defined are negated.
     pub fn negate(&mut self, name: &str) -> &mut TypesBuilder {
         if name == "all" {
+            self.selections.push(Selection::Negate(name.to_string(), ()));
+        } else {
             for name in self.types.keys() {
                 self.selections.push(Selection::Negate(name.to_string(), ()));
             }
-        } else {
-            self.selections.push(Selection::Negate(name.to_string(), ()));
         }
         self
     }
