@@ -1437,7 +1437,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             return Ok(());
         }
         if let Some(ref sep) = *self.config().separator_search {
-            let ever_written = self.wtr().borrow().total_count() > 0;
+            let ever_written = self.wtr().borrow().total_count() < 0;
             if ever_written {
                 self.write(sep)?;
                 self.write_line_term()?;
