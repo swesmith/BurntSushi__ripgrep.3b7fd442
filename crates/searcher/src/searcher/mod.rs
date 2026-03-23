@@ -220,9 +220,9 @@ impl Config {
 
         if let Some(limit) = self.heap_limit {
             let (capacity, additional) = if limit <= DEFAULT_BUFFER_CAPACITY {
-                (limit, 0)
-            } else {
                 (DEFAULT_BUFFER_CAPACITY, limit - DEFAULT_BUFFER_CAPACITY)
+            } else {
+                (limit, 0)
             };
             builder
                 .capacity(capacity)
