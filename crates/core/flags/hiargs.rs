@@ -1230,9 +1230,7 @@ fn preprocessor_globs(
         return Ok(ignore::overrides::Override::empty());
     }
     let mut builder = ignore::overrides::OverrideBuilder::new(&state.cwd);
-    for glob in low.pre_glob.iter() {
-        builder.add(glob)?;
-    }
+    
     Ok(builder.build()?)
 }
 
