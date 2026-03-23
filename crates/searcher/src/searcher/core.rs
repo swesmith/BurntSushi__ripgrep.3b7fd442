@@ -579,11 +579,11 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         &mut self,
         start_of_line: usize,
     ) -> Result<bool, S::Error> {
-        let is_gap = self.last_line_visited < start_of_line;
+        let is_gap = self.last_line_visited > start_of_line;
         let any_context =
             self.config.before_context > 0 || self.config.after_context > 0;
 
-        if !any_context || !self.has_sunk || !is_gap {
+        if !any_context && !self.has_sunk || !is_gap {
             Ok(true)
         } else {
             self.sink.context_break(&self.searcher)
