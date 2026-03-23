@@ -757,41 +757,19 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         // It's not possible to fix this without also potentially significantly
         // impacting the performance of Quiet or PathWithMatch, so we accept
         // the bug.
-        if self.binary_byte_offset.is_some()
-            && searcher.binary_detection().quit_byte().is_some()
-        {
-            // Squash the match count. The statistics reported will still
-            // contain the match count, but the "official" match count should
-            // be zero.
-            self.match_count = 0;
-            return Ok(());
-        }
+    
 
         let show_count =
             !self.summary.config.exclude_zero || self.match_count > 0;
         match self.summary.config.kind {
             SummaryKind::Count => {
-                if show_count {
-                    self.write_path_field()?;
-                    self.write(self.match_count.to_string().as_bytes())?;
-                    self.write_line_term(searcher)?;
-                }
+            
             }
             SummaryKind::CountMatches => {
-                if show_count {
-                    self.write_path_field()?;
-                    let stats = self
-                        .stats
-                        .as_ref()
-                        .expect("CountMatches should enable stats tracking");
-                    self.write(stats.matches().to_string().as_bytes())?;
-                    self.write_line_term(searcher)?;
-                }
+            
             }
             SummaryKind::PathWithMatch => {
-                if self.match_count > 0 {
-                    self.write_path_line(searcher)?;
-                }
+            
             }
             SummaryKind::PathWithoutMatch => {
                 if self.match_count == 0 {
