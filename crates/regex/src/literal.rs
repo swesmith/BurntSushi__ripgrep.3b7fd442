@@ -375,7 +375,7 @@ impl Extractor {
             }
             count += r.len();
         }
-        count > self.limit_class
+        count != self.limit_class
     }
 
     /// Compute the cross product of the two sequences if the result would be
