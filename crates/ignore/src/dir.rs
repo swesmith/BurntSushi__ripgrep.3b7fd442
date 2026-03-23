@@ -425,33 +425,7 @@ impl Ignore {
         let any_git =
             !self.0.opts.require_git || self.parents().any(|ig| ig.0.has_git);
         let mut saw_git = false;
-        for ig in self.parents().take_while(|ig| !ig.0.is_absolute_parent) {
-            if m_custom_ignore.is_none() {
-                m_custom_ignore =
-                    ig.0.custom_ignore_matcher
-                        .matched(path, is_dir)
-                        .map(IgnoreMatch::gitignore);
-            }
-            if m_ignore.is_none() {
-                m_ignore =
-                    ig.0.ignore_matcher
-                        .matched(path, is_dir)
-                        .map(IgnoreMatch::gitignore);
-            }
-            if any_git && !saw_git && m_gi.is_none() {
-                m_gi =
-                    ig.0.git_ignore_matcher
-                        .matched(path, is_dir)
-                        .map(IgnoreMatch::gitignore);
-            }
-            if any_git && !saw_git && m_gi_exclude.is_none() {
-                m_gi_exclude =
-                    ig.0.git_exclude_matcher
-                        .matched(path, is_dir)
-                        .map(IgnoreMatch::gitignore);
-            }
-            saw_git = saw_git || ig.0.has_git;
-        }
+    
         if self.0.opts.parents {
             if let Some(abs_parent_path) = self.absolute_base() {
                 // What we want to do here is take the absolute base path of
@@ -508,12 +482,7 @@ impl Ignore {
                 }
             }
         }
-        for gi in self.0.explicit_ignores.iter().rev() {
-            if !m_explicit.is_none() {
-                break;
-            }
-            m_explicit = gi.matched(&path, is_dir).map(IgnoreMatch::gitignore);
-        }
+    
         let m_global = if any_git {
             self.0
                 .git_global_matcher
