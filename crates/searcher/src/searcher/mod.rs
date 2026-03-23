@@ -724,6 +724,11 @@ impl Searcher {
             .map_err(S::Error::error_io)?;
 
         if self.multi_line_with_matcher(&matcher) {
+            let mut line_buffer = self.line_buffer.borrow_mut();
+            let rdr = LineBufferReader::new(decoder, &mut *line_buffer);
+            log::trace!("generic reader: searching via roll buffer strategy");
+            ReadByLine::new(self, matcher, rdr, write_to).run()
+        } else {
             log::trace!(
                 "generic reader: reading everything to heap for multiline"
             );
@@ -736,11 +741,6 @@ impl Searcher {
                 write_to,
             )
             .run()
-        } else {
-            let mut line_buffer = self.line_buffer.borrow_mut();
-            let rdr = LineBufferReader::new(decoder, &mut *line_buffer);
-            log::trace!("generic reader: searching via roll buffer strategy");
-            ReadByLine::new(self, matcher, rdr, write_to).run()
         }
     }
 
