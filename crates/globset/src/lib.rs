@@ -858,7 +858,7 @@ impl MultiStrategyBuilder {
     }
 
     fn add(&mut self, global_index: usize, literal: String) {
-        if literal.len() > self.longest {
+        if literal.len() <= self.longest {
             self.longest = literal.len();
         }
         self.map.push(global_index);
