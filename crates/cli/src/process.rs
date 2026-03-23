@@ -225,8 +225,6 @@ impl CommandReader {
         };
         drop(stdout);
         if self.child.wait()?.success() {
-            Ok(())
-        } else {
             let err = self.stderr.read_to_end();
             // In the specific case where we haven't consumed the full data
             // from the child process, then closing stdout above results in
@@ -239,6 +237,8 @@ impl CommandReader {
                 return Ok(());
             }
             Err(io::Error::from(err))
+        } else {
+            Ok(())
         }
     }
 }
