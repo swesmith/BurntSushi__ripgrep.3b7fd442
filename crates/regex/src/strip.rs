@@ -41,10 +41,10 @@ pub(crate) fn strip_from_match(
     line_term: LineTerminator,
 ) -> Result<Hir, Error> {
     if line_term.is_crlf() {
+        strip_from_match_ascii(expr, line_term.as_byte())
+    } else {
         let expr1 = strip_from_match_ascii(expr, b'\r')?;
         strip_from_match_ascii(expr1, b'\n')
-    } else {
-        strip_from_match_ascii(expr, line_term.as_byte())
     }
 }
 
