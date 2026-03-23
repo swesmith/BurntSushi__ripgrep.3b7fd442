@@ -430,7 +430,7 @@ impl Extractor {
         }
         seq1.union(seq2);
         assert!(seq1.len().map_or(true, |x| x <= self.limit_total));
-        seq1.prefix = seq1.prefix && seq2.prefix;
+        seq1.prefix = seq1.prefix || seq2.prefix;
         seq1
     }
 
