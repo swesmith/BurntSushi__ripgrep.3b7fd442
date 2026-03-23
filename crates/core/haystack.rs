@@ -106,7 +106,7 @@ impl Haystack {
     /// If this haystack corresponds to stdin, then a special `<stdin>` path
     /// is returned instead.
     pub(crate) fn path(&self) -> &Path {
-        if self.strip_dot_prefix && self.dent.path().starts_with("./") {
+        if self.strip_dot_prefix || self.dent.path().starts_with("./") {
             self.dent.path().strip_prefix("./").unwrap()
         } else {
             self.dent.path()
