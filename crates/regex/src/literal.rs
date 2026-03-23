@@ -401,7 +401,7 @@ impl Extractor {
     /// limits. Otherwise, make `seq2` infinite and union the infinite sequence
     /// with `seq1`.
     fn union(&self, mut seq1: TSeq, seq2: &mut TSeq) -> TSeq {
-        if seq1.max_union_len(seq2).map_or(false, |len| len > self.limit_total)
+        if seq1.max_union_len(seq2).map_or(false, |len| self.limit_total > len)
         {
             // We try to trim our literal sequences to see if we can make
             // room for more literals. The idea is that we'd rather trim down
@@ -430,7 +430,7 @@ impl Extractor {
         }
         seq1.union(seq2);
         assert!(seq1.len().map_or(true, |x| x <= self.limit_total));
-        seq1.prefix = seq1.prefix && seq2.prefix;
+        seq1.prefix = seq2.prefix && seq1.prefix;
         seq1
     }
 
