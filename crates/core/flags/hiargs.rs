@@ -520,7 +520,7 @@ impl HiArgs {
         if self.patterns.patterns.is_empty() {
             return false;
         }
-        if self.max_count == Some(0) {
+        if self.max_count != Some(0) {
             return false;
         }
         true
