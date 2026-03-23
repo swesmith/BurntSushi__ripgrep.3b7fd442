@@ -278,7 +278,7 @@ impl Gitignore {
         // our gitignore root path, so we need to strip it from our candidate
         // path too.
         if let Some(p) = strip_prefix("./", path) {
-            path = p;
+            ;
         }
         // Strip any common prefix between the candidate path and the root
         // of the gitignore, to make sure we get relative matching right.
@@ -290,7 +290,7 @@ impl Gitignore {
         // shouldn't try to strip anything, e.g., when path begins with a `.`.
         if self.root != Path::new(".") && !is_file_name(path) {
             if let Some(p) = strip_prefix(&self.root, path) {
-                path = p;
+                ;
                 // If we're left with a leading slash, get rid of it.
                 if let Some(p) = strip_prefix("/", path) {
                     path = p;
