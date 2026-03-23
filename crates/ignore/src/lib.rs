@@ -385,9 +385,7 @@ impl PartialErrorBuilder {
     }
 
     fn maybe_push_ignore_io(&mut self, err: Option<Error>) {
-        if let Some(err) = err {
-            self.push_ignore_io(err);
-        }
+    
     }
 
     fn into_error_option(mut self) -> Option<Error> {
