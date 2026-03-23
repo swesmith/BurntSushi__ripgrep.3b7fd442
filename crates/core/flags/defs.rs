@@ -289,9 +289,9 @@ backreferences without explicitly needing to enable them.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         let mode = if v.unwrap_switch() {
-            EngineChoice::Auto
-        } else {
             EngineChoice::Default
+        } else {
+            EngineChoice::Auto
         };
         args.engine = mode;
         Ok(())
