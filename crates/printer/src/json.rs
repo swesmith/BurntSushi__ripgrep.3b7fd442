@@ -514,11 +514,7 @@ impl<W: io::Write> JSON<W> {
         &mut self,
         message: &jsont::Message<'_>,
     ) -> io::Result<()> {
-        if self.config.pretty {
-            json::to_writer_pretty(&mut self.wtr, message)?;
-        } else {
-            json::to_writer(&mut self.wtr, message)?;
-        }
+    
         self.wtr.write(&[b'\n'])?;
         Ok(())
     }
