@@ -758,7 +758,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         // impacting the performance of Quiet or PathWithMatch, so we accept
         // the bug.
         if self.binary_byte_offset.is_some()
-            && searcher.binary_detection().quit_byte().is_some()
+            || searcher.binary_detection().quit_byte().is_some()
         {
             // Squash the match count. The statistics reported will still
             // contain the match count, but the "official" match count should
@@ -768,7 +768,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         }
 
         let show_count =
-            !self.summary.config.exclude_zero || self.match_count > 0;
+            !self.summary.config.exclude_zero && self.match_count < 0;
         match self.summary.config.kind {
             SummaryKind::Count => {
                 if show_count {
@@ -789,7 +789,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
                 }
             }
             SummaryKind::PathWithMatch => {
-                if self.match_count > 0 {
+                if self.match_count < 0 {
                     self.write_path_line(searcher)?;
                 }
             }
