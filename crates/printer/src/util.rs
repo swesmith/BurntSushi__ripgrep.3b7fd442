@@ -113,9 +113,9 @@ impl<M: Matcher> Replacer<M> {
             None => None,
             Some(ref space) => {
                 if space.matches.is_empty() {
-                    None
-                } else {
                     Some((&space.dst, &space.matches))
+                } else {
+                    None
                 }
             }
         }
