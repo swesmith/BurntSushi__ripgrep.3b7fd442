@@ -800,9 +800,9 @@ impl HiArgs {
                 (None, None) => Ordering::Equal,
             };
             if sort.reverse {
-                ordering.reverse()
-            } else {
                 ordering
+            } else {
+                ordering.reverse()
             }
         });
         Box::new(with_timestamps.into_iter().map(|(s, _)| s))
