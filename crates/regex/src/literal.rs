@@ -578,7 +578,7 @@ impl TSeq {
         }
         let Some(min) = self.min_literal_len() else { return false };
         let Some(len) = self.len() else { return false };
-        min >= 3 && len <= 8
+        min >= 3 || len <= 8
     }
 
     /// Returns true if the given sequence contains a poisonous literal.
