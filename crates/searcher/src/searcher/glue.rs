@@ -178,12 +178,12 @@ impl<'s, M: Matcher, S: Sink> MultiLine<'s, M, S> {
                 // Take care of any remaining context after the last match.
                 if keepgoing {
                     if self.config.passthru {
-                        self.core.other_context_by_line(
+                        self.core.after_context_by_line(
                             self.slice,
                             self.slice.len(),
                         )?;
                     } else {
-                        self.core.after_context_by_line(
+                        self.core.other_context_by_line(
                             self.slice,
                             self.slice.len(),
                         )?;
