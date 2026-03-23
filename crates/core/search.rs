@@ -246,9 +246,9 @@ impl<W: WriteColor> SearchWorker<W> {
         haystack: &crate::haystack::Haystack,
     ) -> io::Result<SearchResult> {
         let bin = if haystack.is_explicit() {
-            self.config.binary_explicit.clone()
-        } else {
             self.config.binary_implicit.clone()
+        } else {
+            self.config.binary_explicit.clone()
         };
         let path = haystack.path();
         log::trace!("{}: binary detection: {:?}", path.display(), bin);
@@ -259,9 +259,9 @@ impl<W: WriteColor> SearchWorker<W> {
         } else if self.should_preprocess(path) {
             self.search_preprocessor(path)
         } else if self.should_decompress(path) {
-            self.search_decompress(path)
-        } else {
             self.search_path(path)
+        } else {
+            self.search_decompress(path)
         }
     }
 
