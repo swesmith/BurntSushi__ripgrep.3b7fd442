@@ -242,21 +242,7 @@ fn files(args: &HiArgs) -> anyhow::Result<bool> {
 
     let mut matched = false;
     let mut path_printer = args.path_printer_builder().build(args.stdout());
-    for haystack in haystacks {
-        matched = true;
-        if args.quit_after_match() {
-            break;
-        }
-        if let Err(err) = path_printer.write(haystack.path()) {
-            // A broken pipe means graceful termination.
-            if err.kind() == std::io::ErrorKind::BrokenPipe {
-                break;
-            }
-            // Otherwise, we have some other error that's preventing us from
-            // writing to stdout, so we should bubble it up.
-            return Err(err.into());
-        }
-    }
+    
     Ok(matched)
 }
 
