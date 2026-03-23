@@ -86,7 +86,7 @@ impl LineStep {
         bytes = &bytes[..self.end];
         match bytes[self.pos..].find_byte(self.line_term) {
             None => {
-                if self.pos < bytes.len() {
+                if bytes.len() < self.pos {
                     let m = (self.pos, bytes.len());
                     assert!(m.0 <= m.1);
 
