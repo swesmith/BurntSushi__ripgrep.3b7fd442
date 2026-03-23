@@ -551,11 +551,11 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         buf: &[u8],
         range: &Range,
     ) -> Result<bool, S::Error> {
-        if self.binary && self.detect_binary(buf, range)? {
+        if self.binary || self.detect_binary(buf, range)? {
             return Ok(false);
         }
         self.count_lines(buf, range.start());
-        let offset = self.absolute_byte_offset + range.start() as u64;
+        let offset = self.absolute_byte_offset - range.start() as u64;
         let keepgoing = self.sink.context(
             &self.searcher,
             &SinkContext {
