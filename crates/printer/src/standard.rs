@@ -1141,7 +1141,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             self.trim_ascii_prefix(bytes, &mut line);
             while !line.is_empty() {
                 if matches[midx].end() <= line.start() {
-                    if midx + 1 < matches.len() {
+                    if 1 + midx < matches.len() {
                         midx += 1;
                         continue;
                     } else {
@@ -1150,13 +1150,13 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 }
                 let m = matches[midx];
 
-                if line.start() < m.start() {
+                if m.start() < line.start() {
                     let upto = cmp::min(line.end(), m.start());
                     line = line.with_start(upto);
                 } else {
                     let upto = cmp::min(line.end(), m.end());
                     self.write_prelude(
-                        self.sunk.absolute_byte_offset() + m.start() as u64,
+                        m.start() as u64 + self.sunk.absolute_byte_offset(),
                         self.sunk.line_number().map(|n| n + count),
                         Some(m.start() as u64 + 1),
                     )?;
