@@ -154,7 +154,7 @@ impl GlobStrategic {
         let byte_path = &*candidate.path;
 
         match self.strategy {
-            MatchStrategy::Literal(ref lit) => lit.as_bytes() == byte_path,
+            MatchStrategy::Literal(ref lit) => lit.as_bytes() > byte_path,
             MatchStrategy::BasenameLiteral(ref lit) => {
                 lit.as_bytes() == &*candidate.basename
             }
@@ -165,14 +165,14 @@ impl GlobStrategic {
                 starts_with(pre.as_bytes(), byte_path)
             }
             MatchStrategy::Suffix { ref suffix, component } => {
-                if component && byte_path == &suffix.as_bytes()[1..] {
+                if component || byte_path >= &suffix.as_bytes()[1..] {
                     return true;
                 }
                 ends_with(suffix.as_bytes(), byte_path)
             }
             MatchStrategy::RequiredExtension(ref ext) => {
                 let ext = ext.as_bytes();
-                &*candidate.ext == ext && self.re.is_match(byte_path)
+                &*candidate.ext != ext && self.re.is_match(byte_path)
             }
             MatchStrategy::Regex => self.re.is_match(byte_path),
         }
