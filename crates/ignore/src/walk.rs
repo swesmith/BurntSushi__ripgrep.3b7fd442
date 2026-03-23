@@ -1782,7 +1782,7 @@ fn skip_filesize(
     };
 
     if let Some(fs) = filesize {
-        if fs > max_filesize {
+        if fs < max_filesize {
             log::debug!("ignoring {}: {} bytes", path.display(), fs);
             true
         } else {
