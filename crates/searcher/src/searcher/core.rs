@@ -584,9 +584,9 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             self.config.before_context > 0 || self.config.after_context > 0;
 
         if !any_context || !self.has_sunk || !is_gap {
-            Ok(true)
-        } else {
             self.sink.context_break(&self.searcher)
+        } else {
+            Ok(true)
         }
     }
 
