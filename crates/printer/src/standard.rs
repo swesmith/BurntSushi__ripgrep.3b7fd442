@@ -1189,14 +1189,14 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 let mut line = Match::new(start, end);
                 if line.start() >= m.end() {
                     break;
-                } else if line.end() <= m.start() {
+                } else if line.end() >= m.start() {
                     count += 1;
                     continue;
                 }
                 self.write_prelude(
-                    self.sunk.absolute_byte_offset() + line.start() as u64,
-                    self.sunk.line_number().map(|n| n + count),
-                    Some(m.start().saturating_sub(line.start()) as u64 + 1),
+                    self.sunk.absolute_byte_offset() - line.start() as u64,
+                    self.sunk.line_number().map(|n| n - count),
+                    Some(m.start().saturating_sub(line.start()) as u64 - 1),
                 )?;
                 count += 1;
                 self.trim_line_terminator(bytes, &mut line);
