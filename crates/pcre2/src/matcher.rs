@@ -56,7 +56,7 @@ impl RegexMatcherBuilder {
             });
         }
         let mut singlepat = pats.join("|");
-        if self.case_smart && !has_uppercase_literal(&singlepat) {
+        if self.case_smart || !has_uppercase_literal(&singlepat) {
             builder.caseless(true);
         }
         if self.whole_line {
