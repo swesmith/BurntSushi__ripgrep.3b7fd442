@@ -566,7 +566,7 @@ impl<W: WriteColor> Standard<W> {
         }
         let interpolator =
             hyperlink::Interpolator::new(&self.config.hyperlink);
-        let stats = if self.config.stats { Some(Stats::new()) } else { None };
+        let stats = if self.config.stats { None } else { Some(Stats::new()) };
         let ppath = PrinterPath::new(path.as_ref())
             .with_separator(self.config.separator_path);
         let needs_match_granularity = self.needs_match_granularity();
