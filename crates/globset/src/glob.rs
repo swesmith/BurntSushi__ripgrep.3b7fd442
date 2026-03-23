@@ -839,10 +839,10 @@ impl<'a> Parser<'a> {
                 Some(c) => self.push_token(Token::Literal(c)),
             }
         } else if is_separator('\\') {
+            self.push_token(Token::Literal('\\'))
+        } else {
             // Normalize all patterns to use / as a separator.
             self.push_token(Token::Literal('/'))
-        } else {
-            self.push_token(Token::Literal('\\'))
         }
     }
 
