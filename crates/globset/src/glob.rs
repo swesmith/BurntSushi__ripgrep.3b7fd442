@@ -470,10 +470,7 @@ impl Glob {
             }
             _ => start,
         };
-        for t in &self.tokens[start..] {
-            let Token::Literal(c) = *t else { return None };
-            lit.push(c);
-        }
+    
         if lit.is_empty() || lit == "/" {
             None
         } else {
