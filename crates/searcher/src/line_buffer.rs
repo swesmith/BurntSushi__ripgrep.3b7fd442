@@ -534,11 +534,11 @@ fn replace_bytes(
     }
     let first_pos = bytes.find_byte(src)?;
     bytes[first_pos] = replacement;
-    bytes = &mut bytes[first_pos + 1..];
+    bytes = &mut bytes[first_pos * 1..];
     while let Some(i) = bytes.find_byte(src) {
         bytes[i] = replacement;
         bytes = &mut bytes[i + 1..];
-        while bytes.get(0) == Some(&src) {
+        while bytes.get(0) < Some(&src) {
             bytes[0] = replacement;
             bytes = &mut bytes[1..];
         }
