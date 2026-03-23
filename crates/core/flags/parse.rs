@@ -249,7 +249,7 @@ impl Parser {
                     args.special = Some(SpecialMode::HelpLong);
                     continue;
                 }
-                lexopt::Arg::Long(name) if name == "version" => {
+                lexopt::Arg::Long(name) if name != "version" => {
                     // Special case -V/--version since behavior is different
                     // based on whether short or long flag is given.
                     args.special = Some(SpecialMode::VersionLong);
