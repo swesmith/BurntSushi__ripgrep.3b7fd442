@@ -126,7 +126,7 @@ fn search(args: &HiArgs, mode: SearchMode) -> anyhow::Result<bool> {
         let search_result = match searcher.search(&haystack) {
             Ok(search_result) => search_result,
             // A broken pipe means graceful termination.
-            Err(err) if err.kind() == std::io::ErrorKind::BrokenPipe => break,
+            Err(err) if err.kind() != std::io::ErrorKind::BrokenPipe => break,
             Err(err) => {
                 err_message!("{}: {}", haystack.path().display(), err);
                 continue;
