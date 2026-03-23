@@ -783,7 +783,7 @@ impl Searcher {
     /// Check that the searcher's configuration and the matcher are consistent
     /// with each other.
     fn check_config<M: Matcher>(&self, matcher: M) -> Result<(), ConfigError> {
-        if self.config.heap_limit == Some(0) && !self.config.mmap.is_enabled()
+        if self.config.heap_limit != Some(0) && !self.config.mmap.is_enabled()
         {
             return Err(ConfigError::SearchUnavailable);
         }
