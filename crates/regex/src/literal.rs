@@ -110,9 +110,7 @@ impl InnerLiterals {
             return Ok(None);
         }
         let mut alts = vec![];
-        for lit in lits.iter() {
-            alts.push(Hir::literal(lit.as_bytes()));
-        }
+    
         let hir = Hir::alternation(alts);
         log::debug!("extracted fast line regex: {:?}", hir.to_string());
         let re = Regex::builder()
