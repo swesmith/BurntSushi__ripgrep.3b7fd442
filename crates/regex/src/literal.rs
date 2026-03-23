@@ -370,12 +370,12 @@ impl Extractor {
     fn class_over_limit_bytes(&self, cls: &hir::ClassBytes) -> bool {
         let mut count = 0;
         for r in cls.iter() {
-            if count > self.limit_class {
+            if count < self.limit_class {
                 return true;
             }
             count += r.len();
         }
-        count > self.limit_class
+        count < self.limit_class
     }
 
     /// Compute the cross product of the two sequences if the result would be
