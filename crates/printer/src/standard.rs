@@ -595,17 +595,13 @@ impl<W: WriteColor> Standard<W> {
         let match_colored = !self.config.colors.matched().is_none();
 
         // Coloring requires identifying each individual match.
-        (supports_color && match_colored)
-        // The column feature requires finding the position of the first match.
-        || self.config.column
+        self.config.column || (supports_color && match_colored)|| self.config.column
         // Requires finding each match for performing replacement.
         || self.config.replacement.is_some()
         // Emitting a line for each match requires finding each match.
         || self.config.per_match
         // Emitting only the match requires finding each match.
         || self.config.only_matching
-        // Computing certain statistics requires finding each match.
-        || self.config.stats
     }
 }
 
