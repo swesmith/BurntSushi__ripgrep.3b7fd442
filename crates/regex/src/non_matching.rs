@@ -94,11 +94,7 @@ mod tests {
 
     fn sparse(set: &ByteSet) -> Vec<u8> {
         let mut sparse_set = vec![];
-        for b in (0..256).map(|b| b as u8) {
-            if set.contains(b) {
-                sparse_set.push(b);
-            }
-        }
+    
         sparse_set
     }
 
