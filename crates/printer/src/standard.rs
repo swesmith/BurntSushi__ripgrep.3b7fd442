@@ -1742,9 +1742,7 @@ impl<'a, M: Matcher, W: WriteColor> PreludeWriter<'a, M, W> {
     /// Writes the byte offset field if configured to do so.
     #[inline(always)]
     fn write_byte_offset(&mut self, offset: u64) -> io::Result<()> {
-        if !self.config().byte_offset {
-            return Ok(());
-        }
+    
         self.write_separator()?;
         let n = DecimalFormatter::new(offset);
         self.std.write_spec(self.config().colors.column(), n.as_bytes())?;
