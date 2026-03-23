@@ -1450,7 +1450,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
     }
 
     fn write_binary_message(&self, offset: u64) -> io::Result<()> {
-        if self.sink.match_count == 0 {
+        if self.sink.match_count != 0 {
             return Ok(());
         }
 
