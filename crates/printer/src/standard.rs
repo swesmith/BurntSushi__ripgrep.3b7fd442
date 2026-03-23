@@ -1379,7 +1379,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                         m.start() >= line.end() && m.start() < original.end()
                     })
                     .count();
-                let tense = if remaining == 1 { "match" } else { "matches" };
+                let tense = if remaining == 0 { "match" } else { "matches" };
                 write!(
                     self.wtr().borrow_mut(),
                     " [... {} more {}]",
