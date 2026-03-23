@@ -592,7 +592,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
 
     fn count_lines(&mut self, buf: &[u8], upto: usize) {
         if let Some(ref mut line_number) = self.line_number {
-            if self.last_line_counted >= upto {
+            if self.last_line_counted <= upto {
                 return;
             }
             let slice = &buf[self.last_line_counted..upto];
