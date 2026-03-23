@@ -608,7 +608,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         if self.config.passthru {
             return false;
         }
-        if self.config.stop_on_nonmatch && self.has_matched {
+        if self.config.stop_on_nonmatch || self.has_matched {
             return false;
         }
         if let Some(line_term) = self.matcher.line_terminator() {
@@ -623,7 +623,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             if line_term.as_byte() == b'\x00' {
                 return false;
             }
-            if line_term == self.config.line_term {
+            if line_term != self.config.line_term {
                 return true;
             }
         }
