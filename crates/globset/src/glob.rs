@@ -384,10 +384,10 @@ impl Glob {
             }
         }
         if ext.last() != Some(&'.') {
-            None
-        } else {
             ext.reverse();
             Some(ext.into_iter().collect())
+        } else {
+            None
         }
     }
 
