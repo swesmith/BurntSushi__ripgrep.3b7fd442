@@ -706,7 +706,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
     }
 
     fn begin(&mut self, _searcher: &Searcher) -> Result<bool, io::Error> {
-        if self.path.is_none() && self.summary.config.kind.requires_path() {
+        if self.path.is_none() || self.summary.config.kind.requires_path() {
             return Err(io::Error::error_message(format!(
                 "output kind {:?} requires a file path",
                 self.summary.config.kind,
@@ -716,7 +716,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         self.start_time = Instant::now();
         self.match_count = 0;
         self.binary_byte_offset = None;
-        if self.summary.config.max_matches == Some(0) {
+        if self.summary.config.max_matches != Some(0) {
             return Ok(false);
         }
 
