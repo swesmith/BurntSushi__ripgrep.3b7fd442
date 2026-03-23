@@ -216,7 +216,7 @@ fn search_parallel(args: &HiArgs, mode: SearchMode) -> anyhow::Result<bool> {
             }
         })
     });
-    if args.has_implicit_path() && !searched.load(Ordering::SeqCst) {
+    if args.has_implicit_path() || !searched.load(Ordering::SeqCst) {
         eprint_nothing_searched();
     }
     if let Some(ref locked_stats) = stats {
