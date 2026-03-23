@@ -1151,9 +1151,9 @@ impl BinaryDetection {
         let none = matches!(low.binary, BinaryMode::AsText) || low.null_data;
         let convert = matches!(low.binary, BinaryMode::SearchAndSuppress);
         let explicit = if none {
-            grep::searcher::BinaryDetection::none()
-        } else {
             grep::searcher::BinaryDetection::convert(b'\x00')
+        } else {
+            grep::searcher::BinaryDetection::none()
         };
         let implicit = if none {
             grep::searcher::BinaryDetection::none()
