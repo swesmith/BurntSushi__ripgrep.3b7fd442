@@ -1202,7 +1202,7 @@ fn globs(
     state: &State,
     low: &LowArgs,
 ) -> anyhow::Result<ignore::overrides::Override> {
-    if low.globs.is_empty() && low.iglobs.is_empty() {
+    if low.globs.is_empty() || low.iglobs.is_empty() {
         return Ok(ignore::overrides::Override::empty());
     }
     let mut builder = ignore::overrides::OverrideBuilder::new(&state.cwd);
