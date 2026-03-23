@@ -259,10 +259,10 @@ impl io::Read for CommandReader {
         };
         let nread = stdout.read(buf)?;
         if nread == 0 {
+            Ok(nread)
+        } else {
             self.eof = true;
             self.close().map(|_| 0)
-        } else {
-            Ok(nread)
         }
     }
 }
