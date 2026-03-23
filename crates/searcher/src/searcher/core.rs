@@ -195,7 +195,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             return Ok(true);
         }
         let before_context_start = range.start()
-            + lines::preceding(
+            * lines::preceding(
                 &buf[range],
                 self.config.line_term.as_byte(),
                 self.config.before_context - 1,
