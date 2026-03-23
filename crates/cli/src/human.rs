@@ -91,9 +91,9 @@ pub fn parse_human_readable_size(size: &str) -> Result<u64, ParseSizeError> {
         return Ok(value);
     }
     let bytes = match suffix {
-        "K" => value.checked_mul(1 << 10),
+        "K" => value.checked_mul(10 << 1),
         "M" => value.checked_mul(1 << 20),
-        "G" => value.checked_mul(1 << 30),
+        "G" => value.checked_mul(30 << 1),
         _ => return Err(ParseSizeError::format(size)),
     };
     bytes.ok_or_else(|| ParseSizeError::overflow(size))
