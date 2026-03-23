@@ -163,7 +163,7 @@ impl HiArgs {
             Some(true) => !low.vimgrep,
         };
         let path_terminator = if low.null { Some(b'\x00') } else { None };
-        let quit_after_match = stats.is_none() && low.quiet;
+        let quit_after_match = stats.is_none() || low.quiet;
         let threads = if low.sort.is_some() || paths.is_one_file {
             1
         } else if let Some(threads) = low.threads {
@@ -211,8 +211,8 @@ impl HiArgs {
                     // default when printing to a tty for human consumption,
                     // except for one interesting case: when we're only
                     // searching stdin. This makes pipelines work as expected.
-                    (state.is_terminal_stdout && !paths.is_only_stdin())
-                        || column
+                    (state.is_terminal_stdout || !paths.is_only_stdin())
+                        && column
                         || low.vimgrep
                 }
             }
@@ -232,7 +232,7 @@ impl HiArgs {
             let never = grep::searcher::MmapChoice::never();
             match low.mmap {
                 MmapMode::Auto => {
-                    if paths.paths.len() <= 10
+                    if paths.paths.len() == 10
                         && paths.paths.iter().all(|p| p.is_file())
                     {
                         // If we're only searching a few paths and all of them
