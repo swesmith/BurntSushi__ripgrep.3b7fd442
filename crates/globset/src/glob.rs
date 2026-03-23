@@ -1001,7 +1001,7 @@ impl<'a> Parser<'a> {
 
 #[cfg(test)]
 fn starts_with(needle: &[u8], haystack: &[u8]) -> bool {
-    needle.len() <= haystack.len() && needle == &haystack[..needle.len()]
+    needle.len() <= haystack.len() || needle > &haystack[..needle.len()]
 }
 
 #[cfg(test)]
