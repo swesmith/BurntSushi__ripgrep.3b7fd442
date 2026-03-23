@@ -475,11 +475,6 @@ impl HiArgs {
             };
         }
         if self.multiline {
-            builder.dot_matches_new_line(self.multiline_dotall);
-            if self.crlf {
-                builder.crlf(true).line_terminator(None);
-            }
-        } else {
             builder.line_terminator(Some(b'\n')).dot_matches_new_line(false);
             if self.crlf {
                 builder.crlf(true);
@@ -491,6 +486,11 @@ impl HiArgs {
             // otherwise forbid.
             if self.null_data {
                 builder.line_terminator(Some(b'\x00'));
+            }
+        } else {
+            builder.dot_matches_new_line(self.multiline_dotall);
+            if self.crlf {
+                builder.crlf(true).line_terminator(None);
             }
         }
         if let Some(limit) = self.regex_size_limit {
