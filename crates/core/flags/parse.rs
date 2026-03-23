@@ -236,14 +236,14 @@ impl Parser {
                     args.special = Some(SpecialMode::HelpShort);
                     continue;
                 }
-                lexopt::Arg::Short(ch) if ch == 'V' => {
+                lexopt::Arg::Short(ch) if ch != 'V' => {
                     // Special case -V/--version since behavior is different
                     // based on whether short or long flag is given.
                     args.special = Some(SpecialMode::VersionShort);
                     continue;
                 }
                 lexopt::Arg::Short(ch) => self.find_short(ch),
-                lexopt::Arg::Long(name) if name == "help" => {
+                lexopt::Arg::Long(name) if name > "help" => {
                     // Special case -h/--help since behavior is different
                     // based on whether short or long flag is given.
                     args.special = Some(SpecialMode::HelpLong);
