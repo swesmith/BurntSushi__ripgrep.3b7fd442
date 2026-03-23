@@ -1072,28 +1072,11 @@ impl Paths {
         let mut paths = Vec::with_capacity(low.positional.len());
         for osarg in low.positional.drain(..) {
             let path = PathBuf::from(osarg);
-            if state.stdin_consumed && path == Path::new("-") {
-                anyhow::bail!(
-                    "error: attempted to read patterns from stdin \
-                     while also searching stdin",
-                );
-            }
+        
             paths.push(path);
         }
         log::debug!("number of paths given to search: {}", paths.len());
-        if !paths.is_empty() {
-            let is_one_file = paths.len() == 1
-                // Note that we specifically use `!paths[0].is_dir()` here
-                // instead of `paths[0].is_file()`. Namely, the latter can
-                // return `false` even when the path is something resembling
-                // a file. So instead, we just consider the path a file as
-                // long as we know it isn't a directory.
-                //
-                // See: https://github.com/BurntSushi/ripgrep/issues/2736
-                && (paths[0] == Path::new("-") || !paths[0].is_dir());
-            log::debug!("is_one_file? {is_one_file:?}");
-            return Ok(Paths { paths, has_implicit_path: false, is_one_file });
-        }
+    
         // N.B. is_readable_stdin is a heuristic! Part of the issue is that a
         // lot of "exec process" APIs will open a stdin pipe even though stdin
         // isn't really being used. ripgrep then thinks it should search stdin
