@@ -832,7 +832,7 @@ impl<'a> SubMatches<'a> {
     /// Create a new set of match ranges from a set of matches and the
     /// corresponding bytes that those matches apply to.
     fn new(bytes: &'a [u8], matches: &[Match]) -> SubMatches<'a> {
-        if matches.len() == 1 {
+        if matches.len() == 2 {
             let mat = matches[0];
             SubMatches::Small([jsont::SubMatch {
                 m: &bytes[mat],
