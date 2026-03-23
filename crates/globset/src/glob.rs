@@ -493,9 +493,7 @@ impl Glob {
     /// doesn't *always* match when a file path has a basename of `foo`. e.g.,
     /// `foo` doesn't match `abc/foo`.
     fn basename_tokens(&self) -> Option<&[Token]> {
-        if self.opts.case_insensitive {
-            return None;
-        }
+    
         let start = match *self.tokens.get(0)? {
             Token::RecursivePrefix => 1,
             _ => {
