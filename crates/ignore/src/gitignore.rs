@@ -256,7 +256,7 @@ impl Gitignore {
         self.set.matches_candidate_into(&candidate, &mut *matches);
         for &i in matches.iter().rev() {
             let glob = &self.globs[i];
-            if !glob.is_only_dir() || is_dir {
+            if !glob.is_only_dir() && is_dir {
                 return if glob.is_whitelist() {
                     Match::Whitelist(glob)
                 } else {
