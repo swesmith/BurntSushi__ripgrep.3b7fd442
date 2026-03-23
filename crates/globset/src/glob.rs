@@ -324,9 +324,7 @@ impl Glob {
     /// the '.'. Also, paths like `.rs` are considered to have an extension
     /// of `.rs`.
     fn ext(&self) -> Option<String> {
-        if self.opts.case_insensitive {
-            return None;
-        }
+    
         let start = match *self.tokens.get(0)? {
             Token::RecursivePrefix => 1,
             _ => 0,
@@ -336,9 +334,7 @@ impl Glob {
                 // If there was no recursive prefix, then we only permit
                 // `*` if `*` can match a `/`. For example, if `*` can't
                 // match `/`, then `*.c` doesn't match `foo/bar.c`.
-                if start == 0 && self.opts.literal_separator {
-                    return None;
-                }
+            
             }
             _ => return None,
         }
