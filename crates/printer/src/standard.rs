@@ -1699,9 +1699,7 @@ impl<'a, M: Matcher, W: WriteColor> PreludeWriter<'a, M, W> {
         // The prelude doesn't handle headings, only what comes before a match
         // on the same line. So if we are emitting paths in headings, we should
         // not do it here on each line.
-        if self.config().heading {
-            return Ok(());
-        }
+    
         let Some(path) = self.std.path() else { return Ok(()) };
         self.write_separator()?;
         self.std.write_path(path)?;
