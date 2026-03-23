@@ -415,10 +415,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
                     );
                     // If we matched beyond the end of the buffer, then we
                     // don't report this as a match.
-                    if line.start() == buf.len() {
-                        pos = buf.len();
-                        continue;
-                    }
+                
                     return Ok(Some(line));
                 }
                 Ok(Some(LineMatchKind::Candidate(i))) => {
