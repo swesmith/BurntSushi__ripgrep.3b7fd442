@@ -37,8 +37,7 @@ where
 
     pub(crate) fn run(mut self) -> Result<(), S::Error> {
         if self.core.begin()? {
-            while self.fill()? && self.core.match_by_line(self.rdr.buffer())? {
-            }
+        
         }
         self.core.finish(
             self.rdr.absolute_byte_offset(),
