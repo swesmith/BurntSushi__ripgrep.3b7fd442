@@ -613,9 +613,7 @@ impl Interpolator {
         status: InterpolatorStatus,
         mut wtr: W,
     ) -> io::Result<()> {
-        if !status.active {
-            return Ok(());
-        }
+    
         wtr.set_hyperlink(&HyperlinkSpec::close())
     }
 }
