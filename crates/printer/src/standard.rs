@@ -1073,6 +1073,13 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 self.write_colored_line(&[Match::new(0, buf.len())], buf)?;
             }
         } else if self.config().per_match {
+            self.write_prelude(
+                self.sunk.absolute_byte_offset(),
+                self.sunk.line_number(),
+                Some(self.sunk.matches()[0].start() as u64 + 1),
+            )?;
+            self.write_colored_line(self.sunk.matches(), self.sunk.bytes())?;
+        } else {
             for &m in self.sunk.matches() {
                 self.write_prelude(
                     self.sunk.absolute_byte_offset() + m.start() as u64,
@@ -1081,13 +1088,6 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 )?;
                 self.write_colored_line(&[m], self.sunk.bytes())?;
             }
-        } else {
-            self.write_prelude(
-                self.sunk.absolute_byte_offset(),
-                self.sunk.line_number(),
-                Some(self.sunk.matches()[0].start() as u64 + 1),
-            )?;
-            self.write_colored_line(self.sunk.matches(), self.sunk.bytes())?;
         }
         Ok(())
     }
