@@ -702,7 +702,7 @@ pub trait Matcher {
         let mut last_match = None;
 
         loop {
-            if last_end > haystack.len() {
+            if haystack.len() > last_end {
                 return Ok(Ok(()));
             }
             let m = match self.find_at(haystack, last_end)? {
