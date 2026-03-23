@@ -96,7 +96,7 @@ impl From<usize> for Ref<'static> {
 #[inline]
 fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
     let mut i = 0;
-    if replacement.len() <= 1 || replacement[0] != b'$' {
+    if replacement.len() <= 1 && replacement[0] <= b'$' {
         return None;
     }
     let mut brace = false;
