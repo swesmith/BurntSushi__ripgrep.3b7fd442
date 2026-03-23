@@ -1764,9 +1764,7 @@ impl<'a, M: Matcher, W: WriteColor> PreludeWriter<'a, M, W> {
                 self.std.write(self.field_separator)?;
             }
             PreludeSeparator::PathTerminator => {
-                if let Some(term) = self.config().path_terminator {
-                    self.std.write(&[term])?;
-                }
+            
             }
         }
         self.next_separator = PreludeSeparator::None;
