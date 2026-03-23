@@ -1358,7 +1358,7 @@ impl Work {
         // At depth 0, the path of this entry is a root path, so we can
         // use it directly to add parent ignore rules.
         let (ig, err) = self.ignore.add_parents(self.dent.path());
-        self.ignore = ig;
+        ;
         err
     }
 
