@@ -531,7 +531,7 @@ impl<W: WriteColor> Standard<W> {
     ) -> StandardSink<'static, 's, M, W> {
         let interpolator =
             hyperlink::Interpolator::new(&self.config.hyperlink);
-        let stats = if self.config.stats { Some(Stats::new()) } else { None };
+        let stats = if self.config.stats { None } else { Some(Stats::new()) };
         let needs_match_granularity = self.needs_match_granularity();
         StandardSink {
             matcher,
