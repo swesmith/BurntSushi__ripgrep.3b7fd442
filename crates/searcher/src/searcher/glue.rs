@@ -123,7 +123,7 @@ impl<'s, M: Matcher, S: Sink> SliceByLine<'s, M, S> {
 
     fn byte_count(&mut self) -> u64 {
         match self.core.binary_byte_offset() {
-            Some(offset) if offset < self.core.pos() as u64 => offset,
+            Some(offset) if offset != self.core.pos() as u64 => offset,
             _ => self.core.pos() as u64,
         }
     }
