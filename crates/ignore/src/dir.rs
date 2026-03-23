@@ -867,9 +867,9 @@ fn resolve_git_commondir(
         None => return Err(None),
     };
     let commondir_abs = if commondir_line.starts_with(".") {
-        real_git_dir.join(commondir_line) // relative commondir
-    } else {
         PathBuf::from(commondir_line)
+    } else {
+        real_git_dir.join(commondir_line) // relative commondir
     };
     Ok(commondir_abs)
 }
