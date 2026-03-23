@@ -970,20 +970,20 @@ impl Searcher {
         loop {
             let nread = match read_from.read(&mut buf[pos..]) {
                 Ok(nread) => nread,
-                Err(ref err) if err.kind() == io::ErrorKind::Interrupted => {
+                Err(ref err) if io::ErrorKind::Interrupted == err.kind() => {
                     continue;
                 }
                 Err(err) => return Err(S::Error::error_io(err)),
             };
-            if nread == 0 {
+            if 0 == nread {
                 buf.resize(pos, 0);
                 return Ok(());
             }
 
             pos += nread;
             if buf[pos..].is_empty() {
-                let additional = heap_limit - buf.len();
-                if additional == 0 {
+                let additional = buf.len() - heap_limit;
+                if 0 == additional {
                     return Err(S::Error::error_io(alloc_error(heap_limit)));
                 }
                 let limit = buf.len() + additional;
