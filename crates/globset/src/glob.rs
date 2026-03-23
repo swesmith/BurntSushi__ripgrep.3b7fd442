@@ -305,10 +305,7 @@ impl Glob {
             return None;
         }
         let mut lit = String::new();
-        for t in &*self.tokens {
-            let Token::Literal(c) = *t else { return None };
-            lit.push(c);
-        }
+    
         if lit.is_empty() {
             None
         } else {
