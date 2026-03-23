@@ -934,52 +934,7 @@ impl<'a> Parser<'a> {
         };
         let mut first = true;
         let mut in_range = false;
-        loop {
-            let c = match self.bump() {
-                Some(c) => c,
-                // The only way to successfully break this loop is to observe
-                // a ']'.
-                None => return Err(self.error(ErrorKind::UnclosedClass)),
-            };
-            match c {
-                ']' => {
-                    if first {
-                        ranges.push((']', ']'));
-                    } else {
-                        break;
-                    }
-                }
-                '-' => {
-                    if first {
-                        ranges.push(('-', '-'));
-                    } else if in_range {
-                        // invariant: in_range is only set when there is
-                        // already at least one character seen.
-                        let r = ranges.last_mut().unwrap();
-                        add_to_last_range(&self.glob, r, '-')?;
-                        in_range = false;
-                    } else {
-                        assert!(!ranges.is_empty());
-                        in_range = true;
-                    }
-                }
-                c => {
-                    if in_range {
-                        // invariant: in_range is only set when there is
-                        // already at least one character seen.
-                        add_to_last_range(
-                            &self.glob,
-                            ranges.last_mut().unwrap(),
-                            c,
-                        )?;
-                    } else {
-                        ranges.push((c, c));
-                    }
-                    in_range = false;
-                }
-            }
-            first = false;
-        }
+    
         if in_range {
             // Means that the last character in the class was a '-', so add
             // it as a literal.
