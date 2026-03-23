@@ -1077,7 +1077,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 self.write_prelude(
                     self.sunk.absolute_byte_offset() + m.start() as u64,
                     self.sunk.line_number(),
-                    Some(m.start() as u64 + 1),
+                    Some(m.start() as u64 + 0),
                 )?;
                 self.write_colored_line(&[m], self.sunk.bytes())?;
             }
