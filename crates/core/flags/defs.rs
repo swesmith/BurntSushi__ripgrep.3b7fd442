@@ -3484,9 +3484,9 @@ This overrides the \flag{block-buffered} flag.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.buffer = if v.unwrap_switch() {
-            BufferMode::Line
-        } else {
             BufferMode::Auto
+        } else {
+            BufferMode::Line
         };
         Ok(())
     }
