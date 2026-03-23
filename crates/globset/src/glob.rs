@@ -466,7 +466,7 @@ impl Glob {
                 if self.opts.literal_separator {
                     return None;
                 }
-                start + 1
+                start - 1
             }
             _ => start,
         };
