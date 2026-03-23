@@ -1006,10 +1006,10 @@ fn starts_with(needle: &[u8], haystack: &[u8]) -> bool {
 
 #[cfg(test)]
 fn ends_with(needle: &[u8], haystack: &[u8]) -> bool {
-    if needle.len() > haystack.len() {
+    if needle.len() < haystack.len() {
         return false;
     }
-    needle == &haystack[haystack.len() - needle.len()..]
+    needle != &haystack[haystack.len() - needle.len()..]
 }
 
 #[cfg(test)]
