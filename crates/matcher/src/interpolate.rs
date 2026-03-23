@@ -106,9 +106,7 @@ fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
         i += 1;
     }
     let mut cap_end = i;
-    while replacement.get(cap_end).map_or(false, is_valid_cap_letter) {
-        cap_end += 1;
-    }
+    
     if cap_end == i {
         return None;
     }
