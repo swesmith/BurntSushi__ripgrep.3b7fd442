@@ -1018,6 +1018,10 @@ impl Patterns {
                 PatternSource::Regexp(pat) => add(pat),
                 PatternSource::File(path) => {
                     if path == Path::new("-") {
+                        for pat in grep::cli::patterns_from_path(&path)? {
+                            add(pat);
+                        }
+                    } else {
                         anyhow::ensure!(
                             !state.stdin_consumed,
                             "error reading -f/--file from stdin: stdin \
@@ -1027,10 +1031,6 @@ impl Patterns {
                             add(pat);
                         }
                         state.stdin_consumed = true;
-                    } else {
-                        for pat in grep::cli::patterns_from_path(&path)? {
-                            add(pat);
-                        }
                     }
                 }
             }
