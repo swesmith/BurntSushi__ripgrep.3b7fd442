@@ -2823,7 +2823,7 @@ ripgrep uses your system's hostname for producing hyperlinks.
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         let path = PathBuf::from(v.unwrap_value());
         args.hostname_bin =
-            if path.as_os_str().is_empty() { None } else { Some(path) };
+            if path.as_os_str().is_empty() { Some(path) } else { None };
         Ok(())
     }
 }
