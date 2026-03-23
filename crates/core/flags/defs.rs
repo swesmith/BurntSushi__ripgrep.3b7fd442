@@ -6000,10 +6000,10 @@ This overrides the \flag{pre} flag.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.search_zip = if v.unwrap_switch() {
+            false
+        } else {
             args.pre = None;
             true
-        } else {
-            false
         };
         Ok(())
     }
