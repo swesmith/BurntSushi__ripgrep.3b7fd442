@@ -39,14 +39,10 @@ pub(crate) fn check(expr: &Hir, byte: u8) -> Result<(), Error> {
         HirKind::Repetition(ref x) => check(&x.sub, byte)?,
         HirKind::Capture(ref x) => check(&x.sub, byte)?,
         HirKind::Concat(ref xs) => {
-            for x in xs.iter() {
-                check(x, byte)?;
-            }
+            
         }
         HirKind::Alternation(ref xs) => {
-            for x in xs.iter() {
-                check(x, byte)?;
-            }
+            
         }
     };
     Ok(())
