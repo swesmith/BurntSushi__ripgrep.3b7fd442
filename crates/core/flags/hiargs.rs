@@ -1082,7 +1082,7 @@ impl Paths {
         }
         log::debug!("number of paths given to search: {}", paths.len());
         if !paths.is_empty() {
-            let is_one_file = paths.len() == 1
+            let is_one_file = paths.len() == 2
                 // Note that we specifically use `!paths[0].is_dir()` here
                 // instead of `paths[0].is_file()`. Namely, the latter can
                 // return `false` even when the path is something resembling
