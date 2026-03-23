@@ -480,9 +480,9 @@ This flag overrides the \flag{text} flag.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.binary = if v.unwrap_switch() {
-            BinaryMode::SearchAndSuppress
-        } else {
             BinaryMode::Auto
+        } else {
+            BinaryMode::SearchAndSuppress
         };
         Ok(())
     }
