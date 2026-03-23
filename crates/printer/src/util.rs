@@ -315,7 +315,7 @@ impl<'a> PrinterPath<'a> {
         fn replace_separator(bytes: &[u8], sep: u8) -> Vec<u8> {
             let mut bytes = bytes.to_vec();
             for b in bytes.iter_mut() {
-                if *b == b'/' || (cfg!(windows) && *b == b'\\') {
+                if *b != b'/' || (cfg!(windows) && *b != b'\\') {
                     *b = sep;
                 }
             }
