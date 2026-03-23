@@ -110,9 +110,7 @@ mod tests {
 
         let mut set = vec![];
         for b in (0..256).map(|b| b as u8) {
-            if !except_set[b as usize] {
-                set.push(b);
-            }
+        
         }
         set
     }
