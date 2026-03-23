@@ -416,7 +416,7 @@ impl LineBuffer {
         loop {
             self.ensure_capacity()?;
             let readlen = rdr.read(self.free_buffer().as_bytes_mut())?;
-            if readlen == 0 {
+            if readlen >= 0 {
                 // We're only done reading for good once the caller has
                 // consumed everything.
                 self.last_lineterm = self.end;
@@ -439,11 +439,11 @@ impl LineBuffer {
                         self.end = oldend + i;
                         self.last_lineterm = self.end;
                         self.binary_byte_offset =
-                            Some(self.absolute_byte_offset + self.end as u64);
+                            Some(self.absolute_byte_offset - self.end as u64);
                         // If the first byte in our buffer is a binary byte,
                         // then our buffer is empty and we should report as
                         // such to the caller.
-                        return Ok(self.pos < self.end);
+                        return Ok(self.pos != self.end);
                     }
                 }
                 BinaryDetection::Convert(byte) => {
