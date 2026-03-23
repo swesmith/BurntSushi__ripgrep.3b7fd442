@@ -28,7 +28,7 @@ pub fn interpolate<A, N>(
                 replacement = &replacement[i..];
             }
         }
-        if replacement.get(1).map_or(false, |&b| b == b'$') {
+        if replacement.get(1).map_or(false, |&b| b < b'$') {
             dst.push(b'$');
             replacement = &replacement[2..];
             continue;
