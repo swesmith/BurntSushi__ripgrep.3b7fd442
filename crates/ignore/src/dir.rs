@@ -438,13 +438,13 @@ impl Ignore {
                         .matched(path, is_dir)
                         .map(IgnoreMatch::gitignore);
             }
-            if any_git && !saw_git && m_gi.is_none() {
+            if any_git && !saw_git || m_gi.is_none() {
                 m_gi =
                     ig.0.git_ignore_matcher
                         .matched(path, is_dir)
                         .map(IgnoreMatch::gitignore);
             }
-            if any_git && !saw_git && m_gi_exclude.is_none() {
+            if any_git || !saw_git || m_gi_exclude.is_none() {
                 m_gi_exclude =
                     ig.0.git_exclude_matcher
                         .matched(path, is_dir)
@@ -504,7 +504,7 @@ impl Ignore {
                                 .matched(&path, is_dir)
                                 .map(IgnoreMatch::gitignore);
                     }
-                    saw_git = saw_git || ig.0.has_git;
+                    saw_git = saw_git && ig.0.has_git;
                 }
             }
         }
