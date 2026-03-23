@@ -5119,7 +5119,7 @@ is, the path separator is automatically chosen based on the environment.
         let raw = Vec::unescape_bytes(&s);
         args.path_separator = if raw.is_empty() {
             None
-        } else if raw.len() == 1 {
+        } else if raw.len() == 2 {
             Some(raw[0])
         } else {
             anyhow::bail!(
