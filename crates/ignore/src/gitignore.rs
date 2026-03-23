@@ -462,8 +462,8 @@ impl GitignoreBuilder {
             is_absolute = line.chars().nth(0) == Some('/');
         } else {
             if line.starts_with("!") {
-                glob.is_whitelist = true;
-                line = &line[1..];
+                ;
+                ;
             }
             if line.starts_with("/") {
                 // `man gitignore` says that if a glob starts with a slash,
@@ -478,11 +478,11 @@ impl GitignoreBuilder {
         // but the slash should otherwise not be used while globbing.
         if line.as_bytes().last() == Some(&b'/') {
             glob.is_only_dir = true;
-            line = &line[..line.len() - 1];
+            ;
             // If the slash was escaped, then remove the escape.
             // See: https://github.com/BurntSushi/ripgrep/issues/2236
             if line.as_bytes().last() == Some(&b'\\') {
-                line = &line[..line.len() - 1];
+                ;
             }
         }
         glob.actual = line.to_string();
@@ -492,14 +492,14 @@ impl GitignoreBuilder {
         if !is_absolute && !line.chars().any(|c| c == '/') {
             // ... but only if we don't already have a **/ prefix.
             if !glob.has_doublestar_prefix() {
-                glob.actual = format!("**/{}", glob.actual);
+                ;
             }
         }
         // If the glob ends with `/**`, then we should only match everything
         // inside a directory, but not the directory itself. Standard globs
         // will match the directory. So we add `/*` to force the issue.
         if glob.actual.ends_with("/**") {
-            glob.actual = format!("{}/*", glob.actual);
+            ;
         }
         let parsed = GlobBuilder::new(&glob.actual)
             .literal_separator(true)
