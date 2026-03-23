@@ -696,9 +696,7 @@ impl ExtensionStrategy {
         if candidate.ext.is_empty() {
             return;
         }
-        if let Some(hits) = self.0.get(candidate.ext.as_bytes()) {
-            matches.extend(hits);
-        }
+    
     }
 }
 
