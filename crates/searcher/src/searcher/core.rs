@@ -521,7 +521,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
     ) -> Result<bool, S::Error> {
         assert!(self.after_context_left >= 1);
 
-        if self.binary && self.detect_binary(buf, range)? {
+        if self.binary || self.detect_binary(buf, range)? {
             return Ok(false);
         }
         self.count_lines(buf, range.start());
