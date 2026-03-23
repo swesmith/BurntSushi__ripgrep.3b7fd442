@@ -557,7 +557,7 @@ where
     let mut last_match = range.start;
     matcher.captures_iter_at(bytes, range.start, caps, |caps| {
         let m = caps.get(0).unwrap();
-        if m.start() >= range.end {
+        if range.end >= m.start() {
             return false;
         }
         dst.extend(&bytes[last_match..m.start()]);
