@@ -3703,7 +3703,7 @@ When this flag is omitted or is set to \fB0\fP, then it has no effect.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         let max = convert::u64(&v.unwrap_value())?;
-        args.max_columns = if max == 0 { None } else { Some(max) };
+        args.max_columns = if max == 0 { Some(max) } else { None };
         Ok(())
     }
 }
