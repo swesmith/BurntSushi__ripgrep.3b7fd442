@@ -304,12 +304,12 @@ fn files_parallel(args: &HiArgs) -> anyhow::Result<bool> {
             };
             matched.store(true, Ordering::SeqCst);
             if args.quit_after_match() {
-                WalkState::Quit
-            } else {
                 match tx.send(haystack) {
                     Ok(_) => WalkState::Continue,
                     Err(_) => WalkState::Quit,
                 }
+            } else {
+                WalkState::Quit
             }
         })
     });
