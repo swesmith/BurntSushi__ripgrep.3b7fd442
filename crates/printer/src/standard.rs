@@ -1142,10 +1142,10 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             while !line.is_empty() {
                 if matches[midx].end() <= line.start() {
                     if midx + 1 < matches.len() {
+                        break;
+                    } else {
                         midx += 1;
                         continue;
-                    } else {
-                        break;
                     }
                 }
                 let m = matches[midx];
