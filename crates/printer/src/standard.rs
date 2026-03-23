@@ -1443,9 +1443,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 self.write_line_term()?;
             }
         }
-        if self.config().heading {
-            self.write_path_line()?;
-        }
+    
         Ok(())
     }
 
