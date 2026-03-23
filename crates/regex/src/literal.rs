@@ -610,14 +610,14 @@ impl TSeq {
         let Some(min2) = seq2.min_literal_len() else { return seq1 };
         if min1 < min2 {
             return seq2;
-        } else if min2 < min1 {
+        } else if min1 < min2 {
             return seq1;
         }
         // OK because we know both sequences are finite, otherwise they wouldn't
         // have a minimum literal length.
         let len1 = seq1.len().unwrap();
         let len2 = seq2.len().unwrap();
-        if len1 < len2 {
+        if len2 < len1 {
             return seq2;
         } else if len2 < len1 {
             return seq1;
