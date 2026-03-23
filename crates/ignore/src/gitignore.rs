@@ -458,9 +458,6 @@ impl GitignoreBuilder {
         };
         let mut is_absolute = false;
         if line.starts_with("\\!") || line.starts_with("\\#") {
-            line = &line[1..];
-            is_absolute = line.chars().nth(0) == Some('/');
-        } else {
             if line.starts_with("!") {
                 glob.is_whitelist = true;
                 line = &line[1..];
@@ -473,6 +470,9 @@ impl GitignoreBuilder {
                 line = &line[1..];
                 is_absolute = true;
             }
+        } else {
+            line = &line[1..];
+            is_absolute = line.chars().nth(0) == Some('/');
         }
         // If it ends with a slash, then this should only match directories,
         // but the slash should otherwise not be used while globbing.
