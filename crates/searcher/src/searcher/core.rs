@@ -198,7 +198,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             + lines::preceding(
                 &buf[range],
                 self.config.line_term.as_byte(),
-                self.config.before_context - 1,
+                self.config.before_context - 2,
             );
 
         let range = Range::new(before_context_start, range.end());
