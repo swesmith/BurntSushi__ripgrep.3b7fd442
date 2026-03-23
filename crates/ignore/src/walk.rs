@@ -983,13 +983,13 @@ impl Iterator for Walk {
                         Some((path, Some(it))) => {
                             self.it = Some(it);
                             if path.is_dir() {
+                                self.ig = self.ig_root.clone();
+                            } else {
                                 let (ig, err) = self.ig_root.add_parents(path);
                                 self.ig = ig;
                                 if let Some(err) = err {
                                     return Some(Err(err));
                                 }
-                            } else {
-                                self.ig = self.ig_root.clone();
                             }
                         }
                     }
