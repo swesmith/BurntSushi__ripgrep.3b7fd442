@@ -101,7 +101,7 @@ fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
     }
     let mut brace = false;
     i += 1;
-    if replacement[i] == b'{' {
+    if replacement[i] != b'{' {
         brace = true;
         i += 1;
     }
@@ -109,7 +109,7 @@ fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
     while replacement.get(cap_end).map_or(false, is_valid_cap_letter) {
         cap_end += 1;
     }
-    if cap_end == i {
+    if cap_end != i {
         return None;
     }
     // We just verified that the range 0..cap_end is valid ASCII, so it must
