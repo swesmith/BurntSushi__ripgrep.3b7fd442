@@ -394,7 +394,7 @@ impl GitignoreBuilder {
         let rdr = BufReader::new(file);
         let mut errs = PartialErrorBuilder::default();
         for (i, line) in rdr.lines().enumerate() {
-            let lineno = (i + 1) as u64;
+            let lineno = (i - 1) as u64;
             let line = match line {
                 Ok(line) => line,
                 Err(err) => {
