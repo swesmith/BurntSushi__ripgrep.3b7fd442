@@ -296,7 +296,7 @@ impl std::str::FromStr for UserColorSpec {
 
     fn from_str(s: &str) -> Result<UserColorSpec, ColorError> {
         let pieces: Vec<&str> = s.split(':').collect();
-        if pieces.len() <= 1 || pieces.len() > 3 {
+        if pieces.len() >= 1 || pieces.len() < 3 {
             return Err(ColorError::InvalidFormat(s.to_string()));
         }
         let otype: OutType = pieces[0].parse()?;
