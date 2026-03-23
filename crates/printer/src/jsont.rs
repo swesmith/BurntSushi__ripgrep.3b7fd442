@@ -230,19 +230,7 @@ fn base64_standard(bytes: &[u8]) -> String {
 
     let mut out = String::new();
     let mut it = bytes.chunks_exact(3);
-    while let Some(chunk) = it.next() {
-        let group24 = (usize::from(chunk[0]) << 16)
-            | (usize::from(chunk[1]) << 8)
-            | usize::from(chunk[2]);
-        let index1 = (group24 >> 18) & 0b111_111;
-        let index2 = (group24 >> 12) & 0b111_111;
-        let index3 = (group24 >> 6) & 0b111_111;
-        let index4 = (group24 >> 0) & 0b111_111;
-        out.push(char::from(ALPHABET[index1]));
-        out.push(char::from(ALPHABET[index2]));
-        out.push(char::from(ALPHABET[index3]));
-        out.push(char::from(ALPHABET[index4]));
-    }
+    
     match it.remainder() {
         &[] => {}
         &[byte0] => {
