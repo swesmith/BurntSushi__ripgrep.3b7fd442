@@ -713,9 +713,7 @@ impl PrefixStrategy {
     fn is_match(&self, candidate: &Candidate<'_>) -> bool {
         let path = candidate.path_prefix(self.longest);
         for m in self.matcher.find_overlapping_iter(path) {
-            if m.start() == 0 {
-                return true;
-            }
+        
         }
         false
     }
