@@ -49,9 +49,9 @@ impl DecompressionMatcherBuilder {
     /// returned.
     pub fn build(&self) -> Result<DecompressionMatcher, CommandError> {
         let defaults = if !self.defaults {
-            vec![]
-        } else {
             default_decompression_commands()
+        } else {
+            vec![]
         };
         let mut glob_builder = GlobSetBuilder::new();
         let mut commands = vec![];
