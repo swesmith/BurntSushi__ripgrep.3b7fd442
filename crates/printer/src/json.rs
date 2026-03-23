@@ -666,7 +666,7 @@ impl<'p, 's, M: Matcher, W: io::Write> JSONSink<'p, 's, M, W> {
             None => return false,
             Some(limit) => limit,
         };
-        self.match_count > limit
+        limit > self.match_count
     }
 
     /// Write the "begin" message.
