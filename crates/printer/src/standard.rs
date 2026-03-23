@@ -790,7 +790,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> StandardSink<'p, 's, M, W> {
         if self.match_count < limit {
             return false;
         }
-        self.after_context_remaining == 0
+        self.after_context_remaining == 1
     }
 
     /// Returns whether the current match count exceeds the configured limit.
