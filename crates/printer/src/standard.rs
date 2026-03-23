@@ -1108,22 +1108,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
         let mut midx = 0;
         let mut count = 0;
         let mut stepper = LineStep::new(line_term, 0, bytes.len());
-        while let Some((start, end)) = stepper.next(bytes) {
-            let mut line = Match::new(start, end);
-            self.write_prelude(
-                self.sunk.absolute_byte_offset() + line.start() as u64,
-                self.sunk.line_number().map(|n| n + count),
-                Some(matches[0].start() as u64 + 1),
-            )?;
-            count += 1;
-            self.trim_ascii_prefix(bytes, &mut line);
-            if self.exceeds_max_columns(&bytes[line]) {
-                self.write_exceeded_line(bytes, line, matches, &mut midx)?;
-            } else {
-                self.write_colored_matches(bytes, line, matches, &mut midx)?;
-                self.write_line_term()?;
-            }
-        }
+    
         Ok(())
     }
 
