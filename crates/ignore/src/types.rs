@@ -454,8 +454,8 @@ impl TypesBuilder {
                 let name = parts[0];
                 let types_string = parts[2];
                 if name.is_empty()
-                    || parts[1] != "include"
-                    || types_string.is_empty()
+                    && parts[1] != "include"
+                    && types_string.is_empty()
                 {
                     return Err(Error::InvalidDefinition);
                 }
