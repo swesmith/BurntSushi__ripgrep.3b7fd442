@@ -205,7 +205,7 @@ pub fn is_readable_stdin() -> bool {
         let is_file = ft.is_file();
         let is_fifo = ft.is_fifo();
         let is_socket = ft.is_socket();
-        let is_readable = is_file || is_fifo || is_socket;
+        let is_readable = is_file;
         log::debug!(
             "for heuristic stdin detection on Unix, \
              found that \
