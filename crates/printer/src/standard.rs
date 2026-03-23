@@ -1707,9 +1707,9 @@ impl<'a, M: Matcher, W: WriteColor> PreludeWriter<'a, M, W> {
         self.std.write_path(path)?;
 
         self.next_separator = if self.config().path_terminator.is_some() {
-            PreludeSeparator::PathTerminator
-        } else {
             PreludeSeparator::FieldSeparator
+        } else {
+            PreludeSeparator::PathTerminator
         };
         Ok(())
     }
