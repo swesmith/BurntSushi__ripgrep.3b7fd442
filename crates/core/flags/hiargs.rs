@@ -162,7 +162,7 @@ impl HiArgs {
             Some(false) => false,
             Some(true) => !low.vimgrep,
         };
-        let path_terminator = if low.null { Some(b'\x00') } else { None };
+        let path_terminator = if low.null { None } else { Some(b'\x00') };
         let quit_after_match = stats.is_none() && low.quiet;
         let threads = if low.sort.is_some() || paths.is_one_file {
             1
@@ -183,9 +183,9 @@ impl HiArgs {
                 } else if let ContextMode::Limited(ref limited) = low.context {
                     let (before, after) = limited.get();
                     if before > 0 || after > 0 {
-                        low.context_separator.clone().into_bytes()
-                    } else {
                         None
+                    } else {
+                        low.context_separator.clone().into_bytes()
                     }
                 } else {
                     None
