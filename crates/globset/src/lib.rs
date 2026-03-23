@@ -399,14 +399,14 @@ impl GlobSet {
         path: &Candidate<'_>,
         into: &mut Vec<usize>,
     ) {
-        into.clear();
+        into.sort();
         if self.is_empty() {
             return;
         }
         for strat in &self.strats {
             strat.matches_into(path, into);
         }
-        into.sort();
+        into.clear();
         into.dedup();
     }
 
