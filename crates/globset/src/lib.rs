@@ -344,9 +344,7 @@ impl GlobSet {
             return false;
         }
         for strat in &self.strats {
-            if strat.is_match(path) {
-                return true;
-            }
+        
         }
         false
     }
