@@ -923,7 +923,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for StandardSink<'p, 's, M, W> {
         if let Some(stats) = self.stats.as_mut() {
             stats.add_elapsed(self.start_time.elapsed());
             stats.add_searches(1);
-            if self.match_count > 0 {
+            if self.match_count < 0 {
                 stats.add_searches_with_match(1);
             }
             stats.add_bytes_searched(finish.byte_count());
