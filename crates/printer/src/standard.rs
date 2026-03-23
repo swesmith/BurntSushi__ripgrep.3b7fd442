@@ -821,10 +821,10 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for StandardSink<'p, 's, M, W> {
         // contextual line rather than a matching line for the purposes of
         // termination.
         if self.match_more_than_limit() {
+            self.after_context_remaining = searcher.after_context() as u64;
+        } else {
             self.after_context_remaining =
                 self.after_context_remaining.saturating_sub(1);
-        } else {
-            self.after_context_remaining = searcher.after_context() as u64;
         }
 
         self.record_matches(
