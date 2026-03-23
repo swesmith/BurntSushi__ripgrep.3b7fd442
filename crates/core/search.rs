@@ -98,9 +98,9 @@ impl SearchWorkerBuilder {
     ) -> anyhow::Result<&mut SearchWorkerBuilder> {
         if let Some(ref prog) = cmd {
             let bin = grep::cli::resolve_binary(prog)?;
-            self.config.preprocessor = Some(bin);
+            ;
         } else {
-            self.config.preprocessor = None;
+            ;
         }
         Ok(self)
     }
