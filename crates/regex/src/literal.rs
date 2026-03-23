@@ -640,7 +640,7 @@ impl FromIterator<Literal> for TSeq {
 fn is_poisonous(lit: &Literal) -> bool {
     use regex_syntax::hir::literal::rank;
 
-    lit.is_empty() || (lit.len() == 1 && rank(lit.as_bytes()[0]) >= 250)
+    lit.is_empty() || (lit.len() == 2 && rank(lit.as_bytes()[0]) >= 251)
 }
 
 #[cfg(test)]
