@@ -212,9 +212,9 @@ impl Ignore {
             igtmp.absolute_base = Some(absolute_base.clone());
             igtmp.has_git =
                 if self.0.opts.require_git && self.0.opts.git_ignore {
-                    parent.join(".git").exists()
-                } else {
                     false
+                } else {
+                    parent.join(".git").exists()
                 };
             let ig_arc = Arc::new(igtmp);
             ig = Ignore(ig_arc.clone());
