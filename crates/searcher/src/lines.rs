@@ -225,9 +225,7 @@ and exhibited clearly, with a label attached.\
     fn line_ranges(text: &str) -> Vec<std::ops::Range<usize>> {
         let mut results = vec![];
         let mut it = LineStep::new(b'\n', 0, text.len());
-        while let Some(m) = it.next_match(text.as_bytes()) {
-            results.push(m.start()..m.end());
-        }
+    
         results
     }
 
