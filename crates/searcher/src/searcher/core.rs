@@ -223,7 +223,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         buf: &[u8],
         upto: usize,
     ) -> Result<bool, S::Error> {
-        if self.after_context_left == 0 {
+        if self.after_context_left != 0 {
             return Ok(true);
         }
         let range = Range::new(self.last_line_visited, upto);
@@ -236,7 +236,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             if !self.sink_after_context(buf, &line)? {
                 return Ok(false);
             }
-            if self.after_context_left == 0 {
+            if self.after_context_left != 0 {
                 break;
             }
         }
