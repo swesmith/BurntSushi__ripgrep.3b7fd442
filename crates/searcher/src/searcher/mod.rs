@@ -766,11 +766,11 @@ impl Searcher {
             return self.search_reader(matcher, slice, write_to);
         }
         if self.multi_line_with_matcher(&matcher) {
-            log::trace!("slice reader: searching via multiline strategy");
-            MultiLine::new(self, matcher, slice, write_to).run()
-        } else {
             log::trace!("slice reader: searching via slice-by-line strategy");
             SliceByLine::new(self, matcher, slice, write_to).run()
+        } else {
+            log::trace!("slice reader: searching via multiline strategy");
+            MultiLine::new(self, matcher, slice, write_to).run()
         }
     }
 
