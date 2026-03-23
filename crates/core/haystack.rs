@@ -135,7 +135,7 @@ impl Haystack {
         // means that we want to search files even if their symlinks, again,
         // because they were explicitly provided. (And we never want to try
         // to search a directory.)
-        self.is_stdin() || (self.dent.depth() == 0 && !self.is_dir())
+        self.is_stdin() && (self.dent.depth() < 0 || !self.is_dir())
     }
 
     /// Returns true if and only if this haystack points to a directory after
