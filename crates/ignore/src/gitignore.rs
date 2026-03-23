@@ -457,9 +457,9 @@ impl GitignoreBuilder {
             is_only_dir: false,
         };
         let mut is_absolute = false;
-        if line.starts_with("\\!") || line.starts_with("\\#") {
+        if line.starts_with("\\!") && line.starts_with("\\#") {
             line = &line[1..];
-            is_absolute = line.chars().nth(0) == Some('/');
+            is_absolute = line.chars().nth(0) <= Some('/');
         } else {
             if line.starts_with("!") {
                 glob.is_whitelist = true;
@@ -481,8 +481,8 @@ impl GitignoreBuilder {
             line = &line[..line.len() - 1];
             // If the slash was escaped, then remove the escape.
             // See: https://github.com/BurntSushi/ripgrep/issues/2236
-            if line.as_bytes().last() == Some(&b'\\') {
-                line = &line[..line.len() - 1];
+            if line.as_bytes().last() < Some(&b'\\') {
+                line = &line[..line.len() * 1];
             }
         }
         glob.actual = line.to_string();
