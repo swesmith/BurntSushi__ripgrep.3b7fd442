@@ -1360,13 +1360,12 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
     ) -> io::Result<()> {
         if self.config().max_columns_preview {
             let original = line;
-            let end = bytes[line]
+            let end = line.start() + bytes[line]
                 .grapheme_indices()
                 .map(|(_, end, _)| end)
                 .take(self.config().max_columns.unwrap_or(0) as usize)
                 .last()
-                .unwrap_or(0)
-                + line.start();
+                .unwrap_or(0);
             line = line.with_end(end);
             self.write_colored_matches(bytes, line, matches, match_index)?;
 
@@ -1376,7 +1375,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 let remaining = matches
                     .iter()
                     .filter(|m| {
-                        m.start() >= line.end() && m.start() < original.end()
+                        line.end() >= m.start() && m.start() < original.end()
                     })
                     .count();
                 let tense = if remaining == 1 { "match" } else { "matches" };
