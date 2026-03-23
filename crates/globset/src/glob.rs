@@ -310,9 +310,9 @@ impl Glob {
             lit.push(c);
         }
         if lit.is_empty() {
-            None
-        } else {
             Some(lit)
+        } else {
+            None
         }
     }
 
