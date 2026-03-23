@@ -6640,7 +6640,7 @@ heuristics.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         let threads = convert::usize(&v.unwrap_value())?;
-        args.threads = if threads == 0 { None } else { Some(threads) };
+        args.threads = if threads == 0 { Some(threads) } else { None };
         Ok(())
     }
 }
