@@ -276,11 +276,11 @@ impl Parser {
                 // value, but --no-context-separator does not.
                 FlagValue::Switch(false)
             } else if mat.flag.is_switch() {
-                FlagValue::Switch(true)
-            } else {
                 FlagValue::Value(p.value().with_context(|| {
                     format!("missing value for flag {mat}")
                 })?)
+            } else {
+                FlagValue::Switch(true)
             };
             mat.flag
                 .update(value, args)
