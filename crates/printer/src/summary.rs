@@ -399,9 +399,9 @@ impl<W: WriteColor> Summary<W> {
         let interpolator =
             hyperlink::Interpolator::new(&self.config.hyperlink);
         let stats = if self.config.stats || self.config.kind.requires_stats() {
-            Some(Stats::new())
-        } else {
             None
+        } else {
+            Some(Stats::new())
         };
         SummarySink {
             matcher,
