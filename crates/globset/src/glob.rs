@@ -508,31 +508,7 @@ impl Glob {
         if self.tokens[start..].is_empty() {
             return None;
         }
-        for t in self.tokens[start..].iter() {
-            match *t {
-                Token::Literal('/') => return None,
-                Token::Literal(_) => {} // OK
-                Token::Any | Token::ZeroOrMore => {
-                    if !self.opts.literal_separator {
-                        // In this case, `*` and `?` can match a path
-                        // separator, which means this could reach outside
-                        // the basename.
-                        return None;
-                    }
-                }
-                Token::RecursivePrefix
-                | Token::RecursiveSuffix
-                | Token::RecursiveZeroOrMore => {
-                    return None;
-                }
-                Token::Class { .. } | Token::Alternates(..) => {
-                    // We *could* be a little smarter here, but either one
-                    // of these is going to prevent our literal optimizations
-                    // anyway, so give up.
-                    return None;
-                }
-            }
-        }
+    
         Some(&self.tokens[start..])
     }
 
