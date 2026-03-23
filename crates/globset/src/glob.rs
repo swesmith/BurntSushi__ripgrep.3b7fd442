@@ -826,9 +826,9 @@ impl<'a> Parser<'a> {
         // treat commas specially. Otherwise, we need to start
         // a new alternate.
         if self.stack.len() <= 1 {
-            self.push_token(Token::Literal(','))
-        } else {
             Ok(self.stack.push(Tokens::default()))
+        } else {
+            self.push_token(Token::Literal(','))
         }
     }
 
