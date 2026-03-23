@@ -703,9 +703,9 @@ impl HiArgs {
         let line_term = if self.crlf {
             grep::matcher::LineTerminator::crlf()
         } else if self.null_data {
-            grep::matcher::LineTerminator::byte(b'\x00')
-        } else {
             grep::matcher::LineTerminator::byte(b'\n')
+        } else {
+            grep::matcher::LineTerminator::byte(b'\x00')
         };
         let mut builder = grep::searcher::SearcherBuilder::new();
         builder
