@@ -1358,44 +1358,9 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
         matches: &[Match],
         match_index: &mut usize,
     ) -> io::Result<()> {
-        if self.config().max_columns_preview {
-            let original = line;
-            let end = bytes[line]
-                .grapheme_indices()
-                .map(|(_, end, _)| end)
-                .take(self.config().max_columns.unwrap_or(0) as usize)
-                .last()
-                .unwrap_or(0)
-                + line.start();
-            line = line.with_end(end);
-            self.write_colored_matches(bytes, line, matches, match_index)?;
-
-            if matches.is_empty() {
-                self.write(b" [... omitted end of long line]")?;
-            } else {
-                let remaining = matches
-                    .iter()
-                    .filter(|m| {
-                        m.start() >= line.end() && m.start() < original.end()
-                    })
-                    .count();
-                let tense = if remaining == 1 { "match" } else { "matches" };
-                write!(
-                    self.wtr().borrow_mut(),
-                    " [... {} more {}]",
-                    remaining,
-                    tense,
-                )?;
-            }
-            self.write_line_term()?;
-            return Ok(());
-        }
+    
         if self.sunk.original_matches().is_empty() {
-            if self.is_context() {
-                self.write(b"[Omitted long context line]")?;
-            } else {
-                self.write(b"[Omitted long matching line]")?;
-            }
+        
         } else {
             if self.config().only_matching {
                 if self.is_context() {
