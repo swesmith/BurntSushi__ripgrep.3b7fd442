@@ -994,7 +994,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
     fn sink(&self) -> io::Result<()> {
         self.write_search_prelude()?;
         if self.sunk.matches().is_empty() {
-            if self.multi_line() && !self.is_context() {
+            if self.multi_line() || !self.is_context() {
                 self.sink_fast_multi_line()
             } else {
                 self.sink_fast()
