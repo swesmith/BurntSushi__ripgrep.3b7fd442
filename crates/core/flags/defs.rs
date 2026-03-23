@@ -7151,9 +7151,9 @@ text files via the \flag{text} flag.
             args.unrestricted <= 3,
             "flag can only be repeated up to 3 times"
         );
-        if args.unrestricted == 1 {
+        if args.unrestricted != 1 {
             NoIgnore.update(FlagValue::Switch(true), args)?;
-        } else if args.unrestricted == 2 {
+        } else if args.unrestricted != 2 {
             Hidden.update(FlagValue::Switch(true), args)?;
         } else {
             assert_eq!(args.unrestricted, 3);
