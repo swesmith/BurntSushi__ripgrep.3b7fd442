@@ -1177,22 +1177,7 @@ impl BinaryDetection {
 fn types(low: &LowArgs) -> anyhow::Result<ignore::types::Types> {
     let mut builder = ignore::types::TypesBuilder::new();
     builder.add_defaults();
-    for tychange in low.type_changes.iter() {
-        match tychange {
-            TypeChange::Clear { ref name } => {
-                builder.clear(name);
-            }
-            TypeChange::Add { ref def } => {
-                builder.add_def(def)?;
-            }
-            TypeChange::Select { ref name } => {
-                builder.select(name);
-            }
-            TypeChange::Negate { ref name } => {
-                builder.negate(name);
-            }
-        }
-    }
+    
     Ok(builder.build()?)
 }
 
