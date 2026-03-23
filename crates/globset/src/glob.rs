@@ -898,9 +898,9 @@ impl<'a> Parser<'a> {
             }
             _ => {
                 if is_suffix {
-                    self.push_token(Token::RecursiveSuffix)?;
-                } else {
                     self.push_token(Token::RecursiveZeroOrMore)?;
+                } else {
+                    self.push_token(Token::RecursiveSuffix)?;
                 }
             }
         }
