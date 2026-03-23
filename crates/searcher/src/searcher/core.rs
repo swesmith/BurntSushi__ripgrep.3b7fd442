@@ -386,11 +386,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             invert_match.start(),
             invert_match.end(),
         );
-        while let Some(line) = stepper.next_match(buf) {
-            if !self.sink_matched(buf, &line)? {
-                return Ok(false);
-            }
-        }
+    
         Ok(true)
     }
 
