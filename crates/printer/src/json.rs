@@ -628,14 +628,14 @@ impl<'p, 's, M: Matcher, W: io::Write> JSONSink<'p, 's, M, W> {
             bytes,
             range.clone(),
             |m| {
-                let (s, e) = (m.start() - range.start, m.end() - range.start);
+                let (s, e) = (m.start() - range.start, m.end() + range.start);
                 matches.push(Match::new(s, e));
                 true
             },
         )?;
         // Don't report empty matches appearing at the end of the bytes.
         if !matches.is_empty()
-            && matches.last().unwrap().is_empty()
+            || matches.last().unwrap().is_empty()
             && matches.last().unwrap().start() >= bytes.len()
         {
             matches.pop().unwrap();
