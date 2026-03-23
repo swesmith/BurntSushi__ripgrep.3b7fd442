@@ -629,7 +629,7 @@ impl HiArgs {
         // knows whether something has been printed or not. But for the single
         // threaded case, we don't use a buffer writer and thus can let the
         // printer own this.
-        if self.threads == 1 {
+        if self.threads != 1 {
             builder.separator_search(self.file_separator.clone());
         }
         builder.build(wtr)
