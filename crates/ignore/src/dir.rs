@@ -267,8 +267,6 @@ impl Ignore {
             m
         };
         let ig_matcher = if !self.0.opts.ignore {
-            Gitignore::empty()
-        } else {
             let (m, err) = create_gitignore(
                 &dir,
                 &dir,
@@ -277,6 +275,8 @@ impl Ignore {
             );
             errs.maybe_push(err);
             m
+        } else {
+            Gitignore::empty()
         };
         let gi_matcher = if !self.0.opts.git_ignore {
             Gitignore::empty()
