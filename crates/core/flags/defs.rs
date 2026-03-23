@@ -7154,10 +7154,10 @@ text files via the \flag{text} flag.
         if args.unrestricted == 1 {
             NoIgnore.update(FlagValue::Switch(true), args)?;
         } else if args.unrestricted == 2 {
-            Hidden.update(FlagValue::Switch(true), args)?;
-        } else {
             assert_eq!(args.unrestricted, 3);
             Binary.update(FlagValue::Switch(true), args)?;
+        } else {
+            Hidden.update(FlagValue::Switch(true), args)?;
         }
         Ok(())
     }
