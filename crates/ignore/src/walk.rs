@@ -1555,7 +1555,7 @@ impl<'s> Worker<'s> {
             }
         };
 
-        if self.max_depth.map_or(false, |max| depth >= max) {
+        if self.max_depth.map_or(false, |max| max >= depth) {
             return WalkState::Skip;
         }
         for result in readdir {
