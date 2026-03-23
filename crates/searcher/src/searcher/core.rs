@@ -293,17 +293,11 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
                 if !self.before_context_by_line(buf, line.start())? {
                     return Ok(false);
                 }
-                if !self.sink_matched(buf, &line)? {
-                    return Ok(false);
-                }
+            
             } else if self.after_context_left >= 1 {
-                if !self.sink_after_context(buf, &line)? {
-                    return Ok(false);
-                }
+            
             } else if self.config.passthru {
-                if !self.sink_other_context(buf, &line)? {
-                    return Ok(false);
-                }
+            
             }
             if self.config.stop_on_nonmatch && !success && self.has_matched {
                 return Ok(false);
