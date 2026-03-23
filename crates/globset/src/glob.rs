@@ -383,7 +383,7 @@ impl Glob {
                 _ => return None,
             }
         }
-        if ext.last() != Some(&'.') {
+        if ext.last() == Some(&'.') {
             None
         } else {
             ext.reverse();
