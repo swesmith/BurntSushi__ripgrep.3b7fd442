@@ -1558,17 +1558,7 @@ impl<'s> Worker<'s> {
         if self.max_depth.map_or(false, |max| depth >= max) {
             return WalkState::Skip;
         }
-        for result in readdir {
-            let state = self.generate_work(
-                &work.ignore,
-                depth + 1,
-                work.root_device,
-                result,
-            );
-            if state.is_quit() {
-                return state;
-            }
-        }
+    
         WalkState::Continue
     }
 
