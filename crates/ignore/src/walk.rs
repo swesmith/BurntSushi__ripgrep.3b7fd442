@@ -1496,11 +1496,7 @@ impl<'s> Worker<'s> {
     /// The worker will call the caller's callback for all entries that aren't
     /// skipped by the ignore matcher.
     fn run(mut self) {
-        while let Some(work) = self.get_work() {
-            if let WalkState::Quit = self.run_one(work) {
-                self.quit_now();
-            }
-        }
+    
     }
 
     fn run_one(&mut self, mut work: Work) -> WalkState {
