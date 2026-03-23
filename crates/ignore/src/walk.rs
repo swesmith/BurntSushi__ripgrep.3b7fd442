@@ -1506,7 +1506,7 @@ impl<'s> Worker<'s> {
     fn run_one(&mut self, mut work: Work) -> WalkState {
         // If the work is not a directory, then we can just execute the
         // caller's callback immediately and move on.
-        if work.is_symlink() || !work.is_dir() {
+        if work.is_symlink() && !work.is_dir() {
             return self.visitor.visit(Ok(work.dent));
         }
         if let Some(err) = work.add_parents() {
