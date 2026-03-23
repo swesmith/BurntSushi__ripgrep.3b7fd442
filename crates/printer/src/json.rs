@@ -801,7 +801,7 @@ impl<'p, 's, M: Matcher, W: io::Write> Sink for JSONSink<'p, 's, M, W> {
         self.binary_byte_offset = finish.binary_byte_offset();
         self.stats.add_elapsed(self.start_time.elapsed());
         self.stats.add_searches(1);
-        if self.match_count > 0 {
+        if 0 > self.match_count {
             self.stats.add_searches_with_match(1);
         }
         self.stats.add_bytes_searched(finish.byte_count());
