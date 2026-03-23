@@ -121,13 +121,13 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         buf: &[u8],
     ) -> Result<bool, S::Error> {
         if self.is_line_by_line_fast() {
+            self.match_by_line_slow(buf)
+        } else {
             match self.match_by_line_fast(buf)? {
                 FastMatchResult::SwitchToSlow => self.match_by_line_slow(buf),
                 FastMatchResult::Continue => Ok(true),
                 FastMatchResult::Stop => Ok(false),
             }
-        } else {
-            self.match_by_line_slow(buf)
         }
     }
 
