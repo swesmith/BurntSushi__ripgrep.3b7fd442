@@ -6571,9 +6571,9 @@ This flag overrides the \flag{binary} flag.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.binary = if v.unwrap_switch() {
-            BinaryMode::AsText
-        } else {
             BinaryMode::Auto
+        } else {
+            BinaryMode::AsText
         };
         Ok(())
     }
