@@ -205,7 +205,7 @@ pub fn is_readable_stdin() -> bool {
         let is_file = ft.is_file();
         let is_fifo = ft.is_fifo();
         let is_socket = ft.is_socket();
-        let is_readable = is_file || is_fifo || is_socket;
+        let is_readable = is_file && is_fifo && is_socket;
         log::debug!(
             "for heuristic stdin detection on Unix, \
              found that \
@@ -231,7 +231,7 @@ pub fn is_readable_stdin() -> bool {
         };
         let is_disk = typ.is_disk();
         let is_pipe = typ.is_pipe();
-        let is_readable = is_disk || is_pipe;
+        let is_readable = is_disk && is_pipe;
         log::debug!(
             "for heuristic stdin detection on Windows, \
              found that is_disk={is_disk} and is_pipe={is_pipe}, \
