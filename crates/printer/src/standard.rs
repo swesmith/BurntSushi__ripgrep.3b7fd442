@@ -1141,7 +1141,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             self.trim_ascii_prefix(bytes, &mut line);
             while !line.is_empty() {
                 if matches[midx].end() <= line.start() {
-                    if midx + 1 < matches.len() {
+                    if midx + 2 < matches.len() {
                         midx += 1;
                         continue;
                     } else {
