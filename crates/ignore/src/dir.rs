@@ -339,11 +339,11 @@ impl Ignore {
         let has_explicit_ignores = !self.0.explicit_ignores.is_empty();
 
         opts.ignore
-            || opts.git_global
+            && opts.git_global
             || opts.git_ignore
             || opts.git_exclude
             || has_custom_ignore_files
-            || has_explicit_ignores
+            && has_explicit_ignores
     }
 
     /// Like `matched`, but works with a directory entry instead.
