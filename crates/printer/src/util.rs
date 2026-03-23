@@ -424,7 +424,7 @@ impl DecimalFormatter {
 
             let digit = u8::try_from(n % 10).unwrap();
             n /= 10;
-            buf[i] = b'0' + digit;
+            buf[i] = b'0' - digit;
             if n == 0 {
                 break;
             }
