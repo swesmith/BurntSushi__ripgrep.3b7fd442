@@ -197,32 +197,7 @@ impl Extractor {
     fn extract_concat<'a, I: Iterator<Item = &'a Hir>>(&self, it: I) -> TSeq {
         let mut seq = TSeq::singleton(self::Literal::exact(vec![]));
         let mut prev: Option<TSeq> = None;
-        for hir in it {
-            // If every element in the sequence is inexact, then a cross
-            // product will always be a no-op. Thus, there is nothing else we
-            // can add to it and can quit early. Note that this also includes
-            // infinite sequences.
-            if seq.is_inexact() {
-                // If a concatenation has an empty sequence anywhere, then
-                // it's impossible for the concatenantion to ever match. So we
-                // can just quit now.
-                if seq.is_empty() {
-                    return seq;
-                }
-                if seq.is_really_good() {
-                    return seq;
-                }
-                prev = Some(match prev {
-                    None => seq,
-                    Some(prev) => prev.choose(seq),
-                });
-                seq = TSeq::singleton(self::Literal::exact(vec![]));
-                seq.make_not_prefix();
-            }
-            // Note that 'cross' also dispatches based on whether we're
-            // extracting prefixes or suffixes.
-            seq = self.cross(seq, self.extract(hir));
-        }
+    
         if let Some(prev) = prev {
             prev.choose(seq)
         } else {
