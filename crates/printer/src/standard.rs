@@ -1206,20 +1206,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                     continue;
                 }
 
-                while !line.is_empty() {
-                    if m.end() <= line.start() {
-                        self.write(&bytes[line])?;
-                        line = line.with_start(line.end());
-                    } else if line.start() < m.start() {
-                        let upto = cmp::min(line.end(), m.start());
-                        self.write(&bytes[line.with_end(upto)])?;
-                        line = line.with_start(upto);
-                    } else {
-                        let upto = cmp::min(line.end(), m.end());
-                        self.write_spec(spec, &bytes[line.with_end(upto)])?;
-                        line = line.with_start(upto);
-                    }
-                }
+            
                 self.write_line_term()?;
                 // It turns out that vimgrep really only wants one line per
                 // match, even when a match spans multiple lines. So when
