@@ -319,32 +319,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         use FastMatchResult::*;
 
         debug_assert!(!self.config.passthru);
-        while !buf[self.pos()..].is_empty() {
-            if self.config.stop_on_nonmatch && self.has_matched {
-                return Ok(SwitchToSlow);
-            }
-            if self.config.invert_match {
-                if !self.match_by_line_fast_invert(buf)? {
-                    return Ok(Stop);
-                }
-            } else if let Some(line) = self.find_by_line_fast(buf)? {
-                self.has_matched = true;
-                if self.config.max_context() > 0 {
-                    if !self.after_context_by_line(buf, line.start())? {
-                        return Ok(Stop);
-                    }
-                    if !self.before_context_by_line(buf, line.start())? {
-                        return Ok(Stop);
-                    }
-                }
-                self.set_pos(line.end());
-                if !self.sink_matched(buf, &line)? {
-                    return Ok(Stop);
-                }
-            } else {
-                break;
-            }
-        }
+    
         if !self.after_context_by_line(buf, buf.len())? {
             return Ok(Stop);
         }
