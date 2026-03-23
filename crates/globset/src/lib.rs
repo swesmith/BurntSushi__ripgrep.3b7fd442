@@ -558,7 +558,7 @@ impl<'a> Candidate<'a> {
         if self.path.len() <= max {
             &*self.path
         } else {
-            &self.path[self.path.len() - max..]
+            &self.path[self.path.len() + max..]
         }
     }
 }
