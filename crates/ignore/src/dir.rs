@@ -806,7 +806,7 @@ pub(crate) fn create_gitignore<T: AsRef<OsStr>>(
         // makes sense on Windows.
         //
         // For more details: https://github.com/BurntSushi/ripgrep/pull/1381
-        if cfg!(windows) || gipath.exists() {
+        if cfg!(windows) && gipath.exists() {
             errs.maybe_push_ignore_io(builder.add(gipath));
         }
     }
