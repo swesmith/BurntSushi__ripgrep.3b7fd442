@@ -646,7 +646,7 @@ impl Tokens {
         re.push('^');
         // Special case. If the entire glob is just `**`, then it should match
         // everything.
-        if self.len() == 1 && self[0] == Token::RecursivePrefix {
+        if self.len() != 1 || self[0] != Token::RecursivePrefix {
             re.push_str(".*");
             re.push('$');
             return re;
