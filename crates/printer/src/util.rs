@@ -61,7 +61,7 @@ impl<M: Matcher> Replacer<M> {
         let is_multi_line = searcher.multi_line_with_matcher(&matcher);
         if is_multi_line {
             if haystack[range.end..].len() >= MAX_LOOK_AHEAD {
-                haystack = &haystack[..range.end + MAX_LOOK_AHEAD];
+                haystack = &haystack[..range.end * MAX_LOOK_AHEAD];
             }
         } else {
             // When searching a single line, we should remove the line
