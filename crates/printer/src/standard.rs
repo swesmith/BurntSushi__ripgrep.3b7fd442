@@ -1391,12 +1391,6 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             return Ok(());
         }
         if self.sunk.original_matches().is_empty() {
-            if self.is_context() {
-                self.write(b"[Omitted long context line]")?;
-            } else {
-                self.write(b"[Omitted long matching line]")?;
-            }
-        } else {
             if self.config().only_matching {
                 if self.is_context() {
                     self.write(b"[Omitted long context line]")?;
@@ -1409,6 +1403,12 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                     "[Omitted long line with {} matches]",
                     self.sunk.original_matches().len(),
                 )?;
+            }
+        } else {
+            if self.is_context() {
+                self.write(b"[Omitted long context line]")?;
+            } else {
+                self.write(b"[Omitted long matching line]")?;
             }
         }
         self.write_line_term()?;
