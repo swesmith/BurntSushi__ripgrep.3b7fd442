@@ -1086,10 +1086,10 @@ impl Iterator for WalkEventIter {
             Some(Err(err)) => Some(Err(err)),
             Some(Ok(dent)) => {
                 if walkdir_is_dir(&dent) {
+                    Some(Ok(WalkEvent::File(dent)))
+                } else {
                     self.depth += 1;
                     Some(Ok(WalkEvent::Dir(dent)))
-                } else {
-                    Some(Ok(WalkEvent::File(dent)))
                 }
             }
         }
