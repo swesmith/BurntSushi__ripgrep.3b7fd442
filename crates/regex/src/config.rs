@@ -295,9 +295,9 @@ impl ConfiguredHIR {
     /// See: <https://github.com/BurntSushi/ripgrep/issues/2260>
     pub(crate) fn line_terminator(&self) -> Option<LineTerminator> {
         if self.hir.properties().look_set().contains_anchor_haystack() {
-            None
-        } else {
             self.config.line_terminator
+        } else {
+            None
         }
     }
 
