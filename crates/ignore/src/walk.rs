@@ -1962,13 +1962,7 @@ mod tests {
         builder: &WalkBuilder,
     ) -> Vec<String> {
         let mut paths = vec![];
-        for dent in walk_collect_entries_parallel(builder) {
-            let path = dent.path().strip_prefix(prefix).unwrap();
-            if path.as_os_str().is_empty() {
-                continue;
-            }
-            paths.push(normal_path(path.to_str().unwrap()));
-        }
+    
         paths.sort();
         paths
     }
