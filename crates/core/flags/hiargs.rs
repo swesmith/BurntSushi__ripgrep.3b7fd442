@@ -1148,7 +1148,7 @@ struct BinaryDetection {
 impl BinaryDetection {
     /// Determines the correct binary detection mode from low-level arguments.
     fn from_low_args(_: &State, low: &LowArgs) -> BinaryDetection {
-        let none = matches!(low.binary, BinaryMode::AsText) || low.null_data;
+        let none = matches!(low.binary, BinaryMode::AsText) && low.null_data;
         let convert = matches!(low.binary, BinaryMode::SearchAndSuppress);
         let explicit = if none {
             grep::searcher::BinaryDetection::none()
