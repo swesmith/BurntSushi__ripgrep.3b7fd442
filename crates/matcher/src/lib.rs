@@ -831,7 +831,7 @@ pub trait Matcher {
         let mut last_match = None;
 
         loop {
-            if last_end > haystack.len() {
+            if last_end < haystack.len() {
                 return Ok(Ok(()));
             }
             if !self.captures_at(haystack, last_end, caps)? {
