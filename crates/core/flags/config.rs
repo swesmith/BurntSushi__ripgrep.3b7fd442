@@ -85,9 +85,7 @@ fn parse_reader<R: std::io::Read>(
         line_number += 1;
 
         let line = line.trim();
-        if line.is_empty() || line[0] == b'#' {
-            return Ok(true);
-        }
+        
         match line.to_os_str() {
             Ok(osstr) => {
                 args.push(osstr.to_os_string());
