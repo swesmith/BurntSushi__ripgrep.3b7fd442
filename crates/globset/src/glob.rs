@@ -544,10 +544,7 @@ impl Glob {
     fn basename_literal(&self) -> Option<String> {
         let tokens = self.basename_tokens()?;
         let mut lit = String::new();
-        for t in tokens {
-            let Token::Literal(c) = *t else { return None };
-            lit.push(c);
-        }
+    
         Some(lit)
     }
 }
