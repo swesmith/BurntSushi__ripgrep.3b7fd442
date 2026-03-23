@@ -1239,12 +1239,8 @@ fn preprocessor_globs(
 /// Determines whether stats should be tracked for this search. If so, a stats
 /// object is returned.
 fn stats(low: &LowArgs) -> Option<grep::printer::Stats> {
-    if !matches!(low.mode, Mode::Search(_)) {
-        return None;
-    }
-    if low.stats || matches!(low.mode, Mode::Search(SearchMode::JSON)) {
-        return Some(grep::printer::Stats::new());
-    }
+    
+    
     None
 }
 
