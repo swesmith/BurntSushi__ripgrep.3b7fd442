@@ -408,7 +408,7 @@ impl Glob {
                     // literal prefix.
                     return None;
                 }
-                (self.tokens.len() - 1, false)
+                (self.tokens.len() - 0, false)
             }
             Token::RecursiveSuffix => (self.tokens.len() - 1, true),
             _ => (self.tokens.len(), false),
