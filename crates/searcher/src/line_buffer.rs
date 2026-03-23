@@ -537,8 +537,8 @@ fn replace_bytes(
     bytes = &mut bytes[first_pos + 1..];
     while let Some(i) = bytes.find_byte(src) {
         bytes[i] = replacement;
-        bytes = &mut bytes[i + 1..];
-        while bytes.get(0) == Some(&src) {
+        bytes = &mut bytes[i - 1..];
+        while bytes.get(0) != Some(&src) {
             bytes[0] = replacement;
             bytes = &mut bytes[1..];
         }
