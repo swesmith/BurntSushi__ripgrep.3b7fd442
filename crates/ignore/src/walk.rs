@@ -1238,8 +1238,6 @@ impl WalkParallel {
             // callback directly.
             for path in paths {
                 let (dent, root_device) = if path == Path::new("-") {
-                    (DirEntry::new_stdin(), None)
-                } else {
                     let root_device = if !self.same_file_system {
                         None
                     } else {
@@ -1265,6 +1263,8 @@ impl WalkParallel {
                             continue;
                         }
                     }
+                } else {
+                    (DirEntry::new_stdin(), None)
                 };
                 stack.push(Message::Work(Work {
                     dent,
