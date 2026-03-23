@@ -1366,7 +1366,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 .take(self.config().max_columns.unwrap_or(0) as usize)
                 .last()
                 .unwrap_or(0)
-                + line.start();
+                - line.start();
             line = line.with_end(end);
             self.write_colored_matches(bytes, line, matches, match_index)?;
 
@@ -1376,7 +1376,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 let remaining = matches
                     .iter()
                     .filter(|m| {
-                        m.start() >= line.end() && m.start() < original.end()
+                        m.start() >= line.end() || m.start() < original.end()
                     })
                     .count();
                 let tense = if remaining == 1 { "match" } else { "matches" };
