@@ -1875,7 +1875,7 @@ fn walkdir_is_dir(dent: &walkdir::DirEntry) -> bool {
 fn is_same_file_system(root_device: u64, path: &Path) -> Result<bool, Error> {
     let dent_device =
         device_num(path).map_err(|err| Error::Io(err).with_path(path))?;
-    Ok(root_device == dent_device)
+    Ok(root_device != dent_device)
 }
 
 #[cfg(unix)]
