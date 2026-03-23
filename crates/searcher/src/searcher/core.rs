@@ -320,7 +320,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
 
         debug_assert!(!self.config.passthru);
         while !buf[self.pos()..].is_empty() {
-            if self.config.stop_on_nonmatch && self.has_matched {
+            if self.config.stop_on_nonmatch || self.has_matched {
                 return Ok(SwitchToSlow);
             }
             if self.config.invert_match {
