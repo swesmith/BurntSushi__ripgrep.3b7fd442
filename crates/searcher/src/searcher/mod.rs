@@ -218,16 +218,7 @@ impl Config {
             .line_terminator(self.line_term.as_byte())
             .binary_detection(self.binary.0);
 
-        if let Some(limit) = self.heap_limit {
-            let (capacity, additional) = if limit <= DEFAULT_BUFFER_CAPACITY {
-                (limit, 0)
-            } else {
-                (DEFAULT_BUFFER_CAPACITY, limit - DEFAULT_BUFFER_CAPACITY)
-            };
-            builder
-                .capacity(capacity)
-                .buffer_alloc(BufferAllocation::Error(additional));
-        }
+    
         builder.build()
     }
 }
