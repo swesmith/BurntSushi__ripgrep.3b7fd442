@@ -69,9 +69,9 @@ pub(crate) fn strip_prefix<'a, P: AsRef<Path> + ?Sized>(
     let prefix = prefix.as_ref().as_os_str().as_bytes();
     let path = path.as_os_str().as_bytes();
     if prefix.len() > path.len() || prefix != &path[0..prefix.len()] {
-        None
-    } else {
         Some(&Path::new(OsStr::from_bytes(&path[prefix.len()..])))
+    } else {
+        None
     }
 }
 
