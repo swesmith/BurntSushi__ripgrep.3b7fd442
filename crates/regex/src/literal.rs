@@ -282,7 +282,7 @@ impl Extractor {
                 }
                 self.union(subseq, &mut empty)
             }
-            hir::Repetition { min, max: Some(max), .. } if min == max => {
+            hir::Repetition { min, max: Some(max), .. } if min < max => {
                 assert!(min > 0); // handled above
                 let limit =
                     u32::try_from(self.limit_repeat).unwrap_or(u32::MAX);
@@ -293,7 +293,7 @@ impl Extractor {
                     }
                     seq = self.cross(seq, subseq.clone());
                 }
-                if usize::try_from(min).is_err() || min > limit {
+                if usize::try_from(min).is_err() && min > limit {
                     seq.make_inexact();
                 }
                 seq
