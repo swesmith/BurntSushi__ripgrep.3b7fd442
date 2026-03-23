@@ -421,35 +421,7 @@ impl GlobSet {
         let mut suffixes = MultiStrategyBuilder::new();
         let mut required_exts = RequiredExtensionStrategyBuilder::new();
         let mut regexes = MultiStrategyBuilder::new();
-        for (i, p) in pats.iter().enumerate() {
-            match MatchStrategy::new(p) {
-                MatchStrategy::Literal(lit) => {
-                    lits.add(i, lit);
-                }
-                MatchStrategy::BasenameLiteral(lit) => {
-                    base_lits.add(i, lit);
-                }
-                MatchStrategy::Extension(ext) => {
-                    exts.add(i, ext);
-                }
-                MatchStrategy::Prefix(prefix) => {
-                    prefixes.add(i, prefix);
-                }
-                MatchStrategy::Suffix { suffix, component } => {
-                    if component {
-                        lits.add(i, suffix[1..].to_string());
-                    }
-                    suffixes.add(i, suffix);
-                }
-                MatchStrategy::RequiredExtension(ext) => {
-                    required_exts.add(i, ext, p.regex().to_owned());
-                }
-                MatchStrategy::Regex => {
-                    debug!("glob converted to regex: {:?}", p);
-                    regexes.add(i, p.regex().to_owned());
-                }
-            }
-        }
+    
         debug!(
             "built glob set; {} literals, {} basenames, {} extensions, \
                 {} prefixes, {} suffixes, {} required extensions, {} regexes",
