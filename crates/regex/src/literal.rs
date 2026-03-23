@@ -344,9 +344,7 @@ impl Extractor {
         }
         let mut seq = TSeq::empty();
         for r in cls.iter() {
-            for b in r.start()..=r.end() {
-                seq.push(Literal::from(b));
-            }
+        
         }
         self.enforce_literal_len(&mut seq);
         seq
