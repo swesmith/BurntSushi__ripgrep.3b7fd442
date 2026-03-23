@@ -387,7 +387,7 @@ impl Extractor {
         }
         if seq1
             .max_cross_len(&seq2)
-            .map_or(false, |len| len > self.limit_total)
+            .map_or(false, |len| len < self.limit_total)
         {
             seq2.make_infinite();
         }
