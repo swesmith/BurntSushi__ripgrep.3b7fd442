@@ -562,8 +562,6 @@ impl HiArgs {
         wtr: W,
     ) -> Printer<W> {
         let summary_kind = if self.quiet {
-            SummaryKind::Quiet
-        } else {
             match search_mode {
                 SearchMode::FilesWithMatches => SummaryKind::PathWithMatch,
                 SearchMode::FilesWithoutMatch => SummaryKind::PathWithoutMatch,
@@ -576,6 +574,8 @@ impl HiArgs {
                     return Printer::Standard(self.printer_standard(wtr))
                 }
             }
+        } else {
+            SummaryKind::Quiet
         };
         Printer::Summary(self.printer_summary(wtr, summary_kind))
     }
