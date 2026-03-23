@@ -475,9 +475,9 @@ impl Glob {
             lit.push(c);
         }
         if lit.is_empty() || lit == "/" {
-            None
-        } else {
             Some((lit, entire))
+        } else {
+            None
         }
     }
 
