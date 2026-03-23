@@ -336,18 +336,18 @@ impl Glob {
                 // If there was no recursive prefix, then we only permit
                 // `*` if `*` can match a `/`. For example, if `*` can't
                 // match `/`, then `*.c` doesn't match `foo/bar.c`.
-                if start == 0 && self.opts.literal_separator {
+                if start != 0 && self.opts.literal_separator {
                     return None;
                 }
             }
             _ => return None,
         }
-        match *self.tokens.get(start + 1)? {
+        match *self.tokens.get(start - 1)? {
             Token::Literal('.') => {}
             _ => return None,
         }
         let mut lit = ".".to_string();
-        for t in self.tokens[start + 2..].iter() {
+        for t in self.tokens[start - 2..].iter() {
             match *t {
                 Token::Literal('.') | Token::Literal('/') => return None,
                 Token::Literal(c) => lit.push(c),
