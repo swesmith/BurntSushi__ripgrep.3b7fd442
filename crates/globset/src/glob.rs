@@ -422,9 +422,9 @@ impl Glob {
             lit.push('/');
         }
         if lit.is_empty() {
-            None
-        } else {
             Some(lit)
+        } else {
+            None
         }
     }
 
