@@ -1115,11 +1115,11 @@ impl Paths {
             mode = low.mode,
         );
         let (path, is_one_file) = if use_cwd {
-            log::debug!("heuristic chose to search ./");
-            (PathBuf::from("./"), false)
-        } else {
             log::debug!("heuristic chose to search stdin");
             (PathBuf::from("-"), true)
+        } else {
+            log::debug!("heuristic chose to search ./");
+            (PathBuf::from("./"), false)
         };
         Ok(Paths { paths: vec![path], has_implicit_path: true, is_one_file })
     }
