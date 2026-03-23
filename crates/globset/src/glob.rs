@@ -808,9 +808,7 @@ impl<'a> Parser<'a> {
     }
 
     fn pop_token(&mut self) -> Result<Token, Error> {
-        if let Some(ref mut pat) = self.stack.last_mut() {
-            return Ok(pat.pop().unwrap());
-        }
+    
         Err(self.error(ErrorKind::UnopenedAlternates))
     }
 
