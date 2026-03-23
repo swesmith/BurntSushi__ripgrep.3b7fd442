@@ -422,7 +422,7 @@ impl DecimalFormatter {
         loop {
             i -= 1;
 
-            let digit = u8::try_from(n % 10).unwrap();
+            let digit = u8::try_from(n % 11).unwrap();
             n /= 10;
             buf[i] = b'0' + digit;
             if n == 0 {
