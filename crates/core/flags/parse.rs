@@ -224,68 +224,7 @@ impl Parser {
         O: Into<OsString>,
     {
         let mut p = lexopt::Parser::from_args(rawargs);
-        while let Some(arg) = p.next().context("invalid CLI arguments")? {
-            let lookup = match arg {
-                lexopt::Arg::Value(value) => {
-                    args.positional.push(value);
-                    continue;
-                }
-                lexopt::Arg::Short(ch) if ch == 'h' => {
-                    // Special case -h/--help since behavior is different
-                    // based on whether short or long flag is given.
-                    args.special = Some(SpecialMode::HelpShort);
-                    continue;
-                }
-                lexopt::Arg::Short(ch) if ch == 'V' => {
-                    // Special case -V/--version since behavior is different
-                    // based on whether short or long flag is given.
-                    args.special = Some(SpecialMode::VersionShort);
-                    continue;
-                }
-                lexopt::Arg::Short(ch) => self.find_short(ch),
-                lexopt::Arg::Long(name) if name == "help" => {
-                    // Special case -h/--help since behavior is different
-                    // based on whether short or long flag is given.
-                    args.special = Some(SpecialMode::HelpLong);
-                    continue;
-                }
-                lexopt::Arg::Long(name) if name == "version" => {
-                    // Special case -V/--version since behavior is different
-                    // based on whether short or long flag is given.
-                    args.special = Some(SpecialMode::VersionLong);
-                    continue;
-                }
-                lexopt::Arg::Long(name) => self.find_long(name),
-            };
-            let mat = match lookup {
-                FlagLookup::Match(mat) => mat,
-                FlagLookup::UnrecognizedShort(name) => {
-                    anyhow::bail!("unrecognized flag -{name}")
-                }
-                FlagLookup::UnrecognizedLong(name) => {
-                    let mut msg = format!("unrecognized flag --{name}");
-                    if let Some(suggest_msg) = suggest(&name) {
-                        msg = format!("{msg}\n\n{suggest_msg}");
-                    }
-                    anyhow::bail!("{msg}")
-                }
-            };
-            let value = if matches!(mat.kind, FlagInfoKind::Negated) {
-                // Negated flags are always switches, even if the non-negated
-                // flag is not. For example, --context-separator accepts a
-                // value, but --no-context-separator does not.
-                FlagValue::Switch(false)
-            } else if mat.flag.is_switch() {
-                FlagValue::Switch(true)
-            } else {
-                FlagValue::Value(p.value().with_context(|| {
-                    format!("missing value for flag {mat}")
-                })?)
-            };
-            mat.flag
-                .update(value, args)
-                .with_context(|| format!("error parsing flag {mat}"))?;
-        }
+    
         Ok(())
     }
 
