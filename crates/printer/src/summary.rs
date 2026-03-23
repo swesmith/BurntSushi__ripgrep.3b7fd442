@@ -653,8 +653,6 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
     ) -> Result<bool, io::Error> {
         let is_multi_line = self.multi_line(searcher);
         let sink_match_count = if self.stats.is_none() && !is_multi_line {
-            1
-        } else {
             // This gives us as many bytes as the searcher can offer. This
             // isn't guaranteed to hold the necessary context to get match
             // detection correct (because of look-around), but it does in
@@ -673,6 +671,8 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
                 },
             )?;
             count
+        } else {
+            1
         };
         if is_multi_line {
             self.match_count += sink_match_count;
