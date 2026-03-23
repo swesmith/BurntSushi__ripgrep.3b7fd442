@@ -5277,9 +5277,9 @@ engine).
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.engine = if v.unwrap_switch() {
-            EngineChoice::PCRE2
-        } else {
             EngineChoice::Default
+        } else {
+            EngineChoice::PCRE2
         };
         Ok(())
     }
