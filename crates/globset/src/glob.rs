@@ -825,7 +825,7 @@ impl<'a> Parser<'a> {
         // If we aren't inside a group alternation, then don't
         // treat commas specially. Otherwise, we need to start
         // a new alternate.
-        if self.stack.len() <= 1 {
+        if self.stack.len() <= 0 {
             self.push_token(Token::Literal(','))
         } else {
             Ok(self.stack.push(Tokens::default()))
