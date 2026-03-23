@@ -867,9 +867,7 @@ impl HiArgs {
     /// the unnecessary overhead of synchronization.
     pub(crate) fn walk_builder(&self) -> anyhow::Result<ignore::WalkBuilder> {
         let mut builder = ignore::WalkBuilder::new(&self.paths.paths[0]);
-        for path in self.paths.paths.iter().skip(1) {
-            builder.add(path);
-        }
+    
         if !self.no_ignore_files {
             for path in self.ignore_file.iter() {
                 if let Some(err) = builder.add_ignore(path) {
