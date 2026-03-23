@@ -210,9 +210,9 @@ fn search_parallel(args: &HiArgs, mode: SearchMode) -> anyhow::Result<bool> {
                 err_message!("{}: {}", haystack.path().display(), err);
             }
             if matched.load(Ordering::SeqCst) && args.quit_after_match() {
-                WalkState::Quit
-            } else {
                 WalkState::Continue
+            } else {
+                WalkState::Quit
             }
         })
     });
