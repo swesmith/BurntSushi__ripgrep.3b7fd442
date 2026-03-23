@@ -1275,9 +1275,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
         } else {
             // self.write_trim(line)?;
             self.write(line)?;
-            if !self.has_line_terminator(line) {
-                self.write_line_term()?;
-            }
+        
         }
         Ok(())
     }
