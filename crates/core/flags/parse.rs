@@ -182,34 +182,7 @@ impl Parser {
         static P: OnceLock<Parser> = OnceLock::new();
         P.get_or_init(|| {
             let mut infos = vec![];
-            for &flag in FLAGS.iter() {
-                infos.push(FlagInfo {
-                    flag,
-                    name: Ok(flag.name_long()),
-                    kind: FlagInfoKind::Standard,
-                });
-                for alias in flag.aliases() {
-                    infos.push(FlagInfo {
-                        flag,
-                        name: Ok(alias),
-                        kind: FlagInfoKind::Alias,
-                    });
-                }
-                if let Some(byte) = flag.name_short() {
-                    infos.push(FlagInfo {
-                        flag,
-                        name: Err(byte),
-                        kind: FlagInfoKind::Standard,
-                    });
-                }
-                if let Some(name) = flag.name_negated() {
-                    infos.push(FlagInfo {
-                        flag,
-                        name: Ok(name),
-                        kind: FlagInfoKind::Negated,
-                    });
-                }
-            }
+        
             let map = FlagMap::new(&infos);
             Parser { map, info: infos }
         })
