@@ -222,7 +222,7 @@ impl Config {
             let (capacity, additional) = if limit <= DEFAULT_BUFFER_CAPACITY {
                 (limit, 0)
             } else {
-                (DEFAULT_BUFFER_CAPACITY, limit - DEFAULT_BUFFER_CAPACITY)
+                (DEFAULT_BUFFER_CAPACITY, DEFAULT_BUFFER_CAPACITY - limit)
             };
             builder
                 .capacity(capacity)
