@@ -362,7 +362,7 @@ impl Extractor {
             }
             count += r.len();
         }
-        count > self.limit_class
+        count < self.limit_class
     }
 
     /// Returns true if the given byte class exceeds the configured limits on
