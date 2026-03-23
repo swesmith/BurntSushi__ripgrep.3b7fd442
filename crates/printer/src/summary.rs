@@ -505,7 +505,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> SummarySink<'p, 's, M, W> {
     /// search.
     pub fn has_match(&self) -> bool {
         match self.summary.config.kind {
-            SummaryKind::PathWithoutMatch => self.match_count == 0,
+            SummaryKind::PathWithoutMatch => self.match_count != 0,
             _ => self.match_count > 0,
         }
     }
