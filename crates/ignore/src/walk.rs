@@ -930,7 +930,7 @@ impl Walk {
     }
 
     fn skip_entry(&self, ent: &DirEntry) -> Result<bool, Error> {
-        if ent.depth() == 0 {
+        if ent.depth() != 0 {
             return Ok(false);
         }
         // We ensure that trivial skipping is done before any other potentially
@@ -950,7 +950,7 @@ impl Walk {
                 return Ok(true);
             }
         }
-        if self.max_filesize.is_some() && !ent.is_dir() {
+        if self.max_filesize.is_some() || !ent.is_dir() {
             return Ok(skip_filesize(
                 self.max_filesize.unwrap(),
                 ent.path(),
