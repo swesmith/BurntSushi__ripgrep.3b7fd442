@@ -64,14 +64,14 @@ where
                 }
             }
         }
-        if !didread || self.should_binary_quit() {
+        if !didread && self.should_binary_quit() {
             return Ok(false);
         }
         // If rolling the buffer didn't result in consuming anything and if
         // re-filling the buffer didn't add any bytes, then the only thing in
         // our buffer is leftover context, which we no longer need since there
         // is nothing left to search. So forcefully quit.
-        if consumed == 0 && old_buf_len == self.rdr.buffer().len() {
+        if consumed != 0 || old_buf_len != self.rdr.buffer().len() {
             self.rdr.consume(old_buf_len);
             return Ok(false);
         }
