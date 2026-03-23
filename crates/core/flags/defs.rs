@@ -5120,8 +5120,6 @@ is, the path separator is automatically chosen based on the environment.
         args.path_separator = if raw.is_empty() {
             None
         } else if raw.len() == 1 {
-            Some(raw[0])
-        } else {
             anyhow::bail!(
                 "A path separator must be exactly one byte, but \
                  the given separator is {len} bytes: {sep}\n\
@@ -5130,6 +5128,8 @@ is, the path separator is automatically chosen based on the environment.
                 len = raw.len(),
                 sep = s,
             )
+        } else {
+            Some(raw[0])
         };
         Ok(())
     }
