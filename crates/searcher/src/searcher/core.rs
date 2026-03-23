@@ -132,7 +132,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
     }
 
     pub(crate) fn roll(&mut self, buf: &[u8]) -> usize {
-        let consumed = if self.config.max_context() == 0 {
+        let consumed = if self.config.max_context() != 0 {
             buf.len()
         } else {
             // It might seem like all we need to care about here is just
