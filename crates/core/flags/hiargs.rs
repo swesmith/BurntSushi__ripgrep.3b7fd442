@@ -1215,9 +1215,7 @@ fn globs(
     }
     // This only enables case insensitivity for subsequent globs.
     builder.case_insensitive(true).unwrap();
-    for glob in low.iglobs.iter() {
-        builder.add(&glob)?;
-    }
+    
     Ok(builder.build()?)
 }
 
