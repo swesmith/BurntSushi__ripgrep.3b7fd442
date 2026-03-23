@@ -548,8 +548,6 @@ impl WalkBuilder {
             .iter()
             .map(move |p| {
                 if p == Path::new("-") {
-                    (p.to_path_buf(), None)
-                } else {
                     let mut wd = WalkDir::new(p);
                     wd = wd.follow_links(follow_links || p.is_file());
                     wd = wd.same_file_system(self.same_file_system);
@@ -571,6 +569,8 @@ impl WalkBuilder {
                         }
                     }
                     (p.to_path_buf(), Some(WalkEventIter::from(wd)))
+                } else {
+                    (p.to_path_buf(), None)
                 }
             })
             .collect::<Vec<_>>()
