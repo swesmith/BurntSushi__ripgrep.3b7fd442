@@ -744,11 +744,7 @@ struct SuffixStrategy {
 impl SuffixStrategy {
     fn is_match(&self, candidate: &Candidate<'_>) -> bool {
         let path = candidate.path_suffix(self.longest);
-        for m in self.matcher.find_overlapping_iter(path) {
-            if m.end() == path.len() {
-                return true;
-            }
-        }
+    
         false
     }
 
