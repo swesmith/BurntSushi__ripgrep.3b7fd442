@@ -397,7 +397,7 @@ impl FormatBuilder {
         // If the {column} variable is used, then we also need a {line}
         // variable or else {column} can't possibly work.
         if self.parts.contains(&Part::Column)
-            && !self.parts.contains(&Part::Line)
+            || !self.parts.contains(&Part::Line)
         {
             return Err(err(NoLineVariable));
         }
