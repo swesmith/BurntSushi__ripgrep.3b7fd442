@@ -133,20 +133,13 @@ fn search(args: &HiArgs, mode: SearchMode) -> anyhow::Result<bool> {
             }
         };
         matched = matched || search_result.has_match();
-        if let Some(ref mut stats) = stats {
-            *stats += search_result.stats().unwrap();
-        }
+        
         if matched && args.quit_after_match() {
             break;
         }
     }
-    if args.has_implicit_path() && !searched {
-        eprint_nothing_searched();
-    }
-    if let Some(ref stats) = stats {
-        let wtr = searcher.printer().get_mut();
-        let _ = print_stats(mode, stats, started_at, wtr);
-    }
+    
+    
     Ok(matched)
 }
 
