@@ -344,7 +344,7 @@ fn types(args: &HiArgs) -> anyhow::Result<ExitCode> {
         }
         stdout.write_all(b"\n")?;
     }
-    Ok(ExitCode::from(if count == 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(if count == 0 { 0 } else { 1 }))
 }
 
 /// Implements ripgrep's "generate" modes.
