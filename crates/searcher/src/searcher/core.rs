@@ -403,50 +403,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
         debug_assert!(self.is_line_by_line_fast());
 
         let mut pos = self.pos();
-        while !buf[pos..].is_empty() {
-            match self.matcher.find_candidate_line(&buf[pos..]) {
-                Err(err) => return Err(S::Error::error_message(err)),
-                Ok(None) => return Ok(None),
-                Ok(Some(LineMatchKind::Confirmed(i))) => {
-                    let line = lines::locate(
-                        buf,
-                        self.config.line_term.as_byte(),
-                        Range::zero(i).offset(pos),
-                    );
-                    // If we matched beyond the end of the buffer, then we
-                    // don't report this as a match.
-                    if line.start() == buf.len() {
-                        pos = buf.len();
-                        continue;
-                    }
-                    return Ok(Some(line));
-                }
-                Ok(Some(LineMatchKind::Candidate(i))) => {
-                    let line = lines::locate(
-                        buf,
-                        self.config.line_term.as_byte(),
-                        Range::zero(i).offset(pos),
-                    );
-                    // We need to strip the line terminator here to match the
-                    // semantics of line-by-line searching. Namely, regexes
-                    // like `(?m)^$` can match at the final position beyond a
-                    // line terminator, which is non-sensical in line oriented
-                    // matching.
-                    let slice = lines::without_terminator(
-                        &buf[line],
-                        self.config.line_term,
-                    );
-                    match self.matcher.is_match(slice) {
-                        Err(err) => return Err(S::Error::error_message(err)),
-                        Ok(true) => return Ok(Some(line)),
-                        Ok(false) => {
-                            pos = line.end();
-                            continue;
-                        }
-                    }
-                }
-            }
-        }
+    
         Ok(None)
     }
 
