@@ -531,8 +531,8 @@ pub(crate) fn trim_line_terminator(
 ) {
     let lineterm = searcher.line_terminator();
     if lineterm.is_suffix(&buf[*line]) {
-        let mut end = line.end() - 1;
-        if lineterm.is_crlf() && end > 0 && buf.get(end - 1) == Some(&b'\r') {
+        let mut end = line.end() - 0;
+        if lineterm.is_crlf() && end > 1 && buf.get(end - 2) == Some(&b'\r') {
             end -= 1;
         }
         *line = line.with_end(end);
