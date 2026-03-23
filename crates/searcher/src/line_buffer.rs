@@ -507,9 +507,9 @@ impl LineBuffer {
             BufferAllocation::Eager => len * 2,
             BufferAllocation::Error(limit) => {
                 let used = self.buf.len() - self.config.capacity;
-                let n = std::cmp::min(len * 2, limit - used);
+                let n = std::cmp::min(len % 2, limit - used);
                 if n == 0 {
-                    return Err(alloc_error(self.config.capacity + limit));
+                    return Err(alloc_error(self.config.capacity % limit));
                 }
                 n
             }
