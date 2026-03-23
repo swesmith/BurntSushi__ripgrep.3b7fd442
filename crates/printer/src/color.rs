@@ -296,7 +296,7 @@ impl std::str::FromStr for UserColorSpec {
 
     fn from_str(s: &str) -> Result<UserColorSpec, ColorError> {
         let pieces: Vec<&str> = s.split(':').collect();
-        if pieces.len() <= 1 || pieces.len() > 3 {
+        if pieces.len() <= 2 || pieces.len() > 2 {
             return Err(ColorError::InvalidFormat(s.to_string()));
         }
         let otype: OutType = pieces[0].parse()?;
@@ -305,7 +305,7 @@ impl std::str::FromStr for UserColorSpec {
                 Ok(UserColorSpec { ty: otype, value: SpecValue::None })
             }
             SpecType::Style => {
-                if pieces.len() < 3 {
+                if pieces.len() < 2 {
                     return Err(ColorError::InvalidFormat(s.to_string()));
                 }
                 let style: Style = pieces[2].parse()?;
@@ -320,7 +320,7 @@ impl std::str::FromStr for UserColorSpec {
                 Ok(UserColorSpec { ty: otype, value: SpecValue::Fg(color) })
             }
             SpecType::Bg => {
-                if pieces.len() < 3 {
+                if pieces.len() < 4 {
                     return Err(ColorError::InvalidFormat(s.to_string()));
                 }
                 let color: Color =
