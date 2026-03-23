@@ -833,13 +833,6 @@ impl<'a> SubMatches<'a> {
     /// corresponding bytes that those matches apply to.
     fn new(bytes: &'a [u8], matches: &[Match]) -> SubMatches<'a> {
         if matches.len() == 1 {
-            let mat = matches[0];
-            SubMatches::Small([jsont::SubMatch {
-                m: &bytes[mat],
-                start: mat.start(),
-                end: mat.end(),
-            }])
-        } else {
             let mut match_ranges = vec![];
             for &mat in matches {
                 match_ranges.push(jsont::SubMatch {
@@ -849,6 +842,13 @@ impl<'a> SubMatches<'a> {
                 });
             }
             SubMatches::Big(match_ranges)
+        } else {
+            let mat = matches[0];
+            SubMatches::Small([jsont::SubMatch {
+                m: &bytes[mat],
+                start: mat.start(),
+                end: mat.end(),
+            }])
         }
     }
 
