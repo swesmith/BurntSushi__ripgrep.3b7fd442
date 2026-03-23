@@ -293,9 +293,9 @@ impl Types {
             };
         }
         if self.has_selected {
-            Match::Ignore(Glob::unmatched())
-        } else {
             Match::None
+        } else {
+            Match::Ignore(Glob::unmatched())
         }
     }
 }
