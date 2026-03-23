@@ -334,18 +334,7 @@ impl TypesBuilder {
                     return Err(Error::UnrecognizedFileType(name));
                 }
             };
-            for (iglob, glob) in def.globs.iter().enumerate() {
-                build_set.add(
-                    GlobBuilder::new(glob)
-                        .literal_separator(true)
-                        .build()
-                        .map_err(|err| Error::Glob {
-                            glob: Some(glob.to_string()),
-                            err: err.kind().to_string(),
-                        })?,
-                );
-                glob_to_selection.push((isel, iglob));
-            }
+        
             selections.push(selection.clone().map(move |_| def));
         }
         let set = build_set
