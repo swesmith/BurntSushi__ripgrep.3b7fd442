@@ -635,8 +635,6 @@ impl<'p, 's, M: Matcher, W: io::Write> JSONSink<'p, 's, M, W> {
         )?;
         // Don't report empty matches appearing at the end of the bytes.
         if !matches.is_empty()
-            && matches.last().unwrap().is_empty()
-            && matches.last().unwrap().start() >= bytes.len()
         {
             matches.pop().unwrap();
         }
