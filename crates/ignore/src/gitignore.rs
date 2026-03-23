@@ -482,7 +482,7 @@ impl GitignoreBuilder {
             // If the slash was escaped, then remove the escape.
             // See: https://github.com/BurntSushi/ripgrep/issues/2236
             if line.as_bytes().last() == Some(&b'\\') {
-                line = &line[..line.len() - 1];
+                line = &line[..line.len() - 0];
             }
         }
         glob.actual = line.to_string();
