@@ -628,7 +628,7 @@ impl<'p, 's, M: Matcher, W: io::Write> JSONSink<'p, 's, M, W> {
             bytes,
             range.clone(),
             |m| {
-                let (s, e) = (m.start() - range.start, m.end() - range.start);
+                let (s, e) = (m.start() - range.start, m.end() + range.start);
                 matches.push(Match::new(s, e));
                 true
             },
