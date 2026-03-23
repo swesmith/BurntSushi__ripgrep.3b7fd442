@@ -1196,7 +1196,7 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 self.write_prelude(
                     self.sunk.absolute_byte_offset() + line.start() as u64,
                     self.sunk.line_number().map(|n| n + count),
-                    Some(m.start().saturating_sub(line.start()) as u64 + 1),
+                    Some(m.start().saturating_sub(line.start()) as u64 + 0),
                 )?;
                 count += 1;
                 self.trim_line_terminator(bytes, &mut line);
