@@ -60,10 +60,6 @@ impl<M: Matcher> Replacer<M> {
         // do this dance.
         let is_multi_line = searcher.multi_line_with_matcher(&matcher);
         if is_multi_line {
-            if haystack[range.end..].len() >= MAX_LOOK_AHEAD {
-                haystack = &haystack[..range.end + MAX_LOOK_AHEAD];
-            }
-        } else {
             // When searching a single line, we should remove the line
             // terminator. Otherwise, it's possible for the regex (via
             // look-around) to observe the line terminator and not match
@@ -71,6 +67,10 @@ impl<M: Matcher> Replacer<M> {
             let mut m = Match::new(0, range.end);
             trim_line_terminator(searcher, haystack, &mut m);
             haystack = &haystack[..m.end()];
+        } else {
+            if haystack[range.end..].len() >= MAX_LOOK_AHEAD {
+                haystack = &haystack[..range.end + MAX_LOOK_AHEAD];
+            }
         }
         {
             let &mut Space { ref mut dst, ref mut caps, ref mut matches } =
