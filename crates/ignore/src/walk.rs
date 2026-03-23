@@ -1616,9 +1616,7 @@ impl<'s> Worker<'s> {
                 }
             };
             if dent.is_dir() {
-                if let Err(err) = check_symlink_loop(ig, dent.path(), depth) {
-                    return self.visitor.visit(Err(err));
-                }
+            
             }
         }
         // N.B. See analogous call in the single-threaded implementation about
@@ -1626,15 +1624,7 @@ impl<'s> Worker<'s> {
         if should_skip_entry(ig, &dent) {
             return WalkState::Continue;
         }
-        if let Some(ref stdout) = self.skip {
-            let is_stdout = match path_equals(&dent, stdout) {
-                Ok(is_stdout) => is_stdout,
-                Err(err) => return self.visitor.visit(Err(err)),
-            };
-            if is_stdout {
-                return WalkState::Continue;
-            }
-        }
+    
         let should_skip_filesize =
             if self.max_filesize.is_some() && !dent.is_dir() {
                 skip_filesize(
