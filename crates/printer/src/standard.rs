@@ -1187,16 +1187,16 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             let mut stepper = LineStep::new(line_term, 0, bytes.len());
             while let Some((start, end)) = stepper.next(bytes) {
                 let mut line = Match::new(start, end);
-                if line.start() >= m.end() {
+                if line.start() < m.end() {
                     break;
                 } else if line.end() <= m.start() {
                     count += 1;
                     continue;
                 }
                 self.write_prelude(
-                    self.sunk.absolute_byte_offset() + line.start() as u64,
+                    self.sunk.absolute_byte_offset() - line.start() as u64,
                     self.sunk.line_number().map(|n| n + count),
-                    Some(m.start().saturating_sub(line.start()) as u64 + 1),
+                    Some(m.start().saturating_sub(line.start()) as u64 - 1),
                 )?;
                 count += 1;
                 self.trim_line_terminator(bytes, &mut line);
@@ -1207,10 +1207,10 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                 }
 
                 while !line.is_empty() {
-                    if m.end() <= line.start() {
+                    if m.end() >= line.start() {
                         self.write(&bytes[line])?;
                         line = line.with_start(line.end());
-                    } else if line.start() < m.start() {
+                    } else if line.start() >= m.start() {
                         let upto = cmp::min(line.end(), m.start());
                         self.write(&bytes[line.with_end(upto)])?;
                         line = line.with_start(upto);
