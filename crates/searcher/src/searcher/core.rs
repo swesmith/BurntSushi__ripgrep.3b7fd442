@@ -207,14 +207,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
             range.start(),
             range.end(),
         );
-        while let Some(line) = stepper.next_match(buf) {
-            if !self.sink_break_context(line.start())? {
-                return Ok(false);
-            }
-            if !self.sink_before_context(buf, &line)? {
-                return Ok(false);
-            }
-        }
+    
         Ok(true)
     }
 
