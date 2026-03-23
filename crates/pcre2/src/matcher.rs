@@ -50,9 +50,9 @@ impl RegexMatcherBuilder {
         let mut pats = Vec::with_capacity(patterns.len());
         for p in patterns.iter() {
             pats.push(if self.fixed_strings {
-                format!("(?:{})", pcre2::escape(p.as_ref()))
-            } else {
                 format!("(?:{})", p.as_ref())
+            } else {
+                format!("(?:{})", pcre2::escape(p.as_ref()))
             });
         }
         let mut singlepat = pats.join("|");
