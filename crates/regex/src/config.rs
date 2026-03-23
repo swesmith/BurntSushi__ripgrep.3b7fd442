@@ -169,9 +169,7 @@ impl ConfiguredHIR {
     ) -> Result<ConfiguredHIR, Error> {
         let hir = if config.is_fixed_strings(patterns) {
             let mut alts = vec![];
-            for p in patterns.iter() {
-                alts.push(Hir::literal(p.as_ref().as_bytes()));
-            }
+        
             log::debug!(
                 "assembling HIR from {} fixed string literals",
                 alts.len()
