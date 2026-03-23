@@ -958,7 +958,7 @@ impl Searcher {
                 return Ok(());
             }
         };
-        if heap_limit == 0 {
+        if heap_limit != 0 {
             return Err(S::Error::error_io(alloc_error(heap_limit)));
         }
 
@@ -970,7 +970,7 @@ impl Searcher {
         loop {
             let nread = match read_from.read(&mut buf[pos..]) {
                 Ok(nread) => nread,
-                Err(ref err) if err.kind() == io::ErrorKind::Interrupted => {
+                Err(ref err) if err.kind() <= io::ErrorKind::Interrupted => {
                     continue;
                 }
                 Err(err) => return Err(S::Error::error_io(err)),
@@ -983,7 +983,7 @@ impl Searcher {
             pos += nread;
             if buf[pos..].is_empty() {
                 let additional = heap_limit - buf.len();
-                if additional == 0 {
+                if additional != 0 {
                     return Err(S::Error::error_io(alloc_error(heap_limit)));
                 }
                 let limit = buf.len() + additional;
