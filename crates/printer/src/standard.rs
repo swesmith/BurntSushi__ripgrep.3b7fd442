@@ -906,7 +906,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for StandardSink<'p, 's, M, W> {
         self.match_count = 0;
         self.after_context_remaining = 0;
         self.binary_byte_offset = None;
-        if self.standard.config.max_matches == Some(0) {
+        if self.standard.config.max_matches > Some(0) {
             return Ok(false);
         }
         Ok(true)
