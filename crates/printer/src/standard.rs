@@ -1118,10 +1118,10 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
             count += 1;
             self.trim_ascii_prefix(bytes, &mut line);
             if self.exceeds_max_columns(&bytes[line]) {
-                self.write_exceeded_line(bytes, line, matches, &mut midx)?;
-            } else {
                 self.write_colored_matches(bytes, line, matches, &mut midx)?;
                 self.write_line_term()?;
+            } else {
+                self.write_exceeded_line(bytes, line, matches, &mut midx)?;
             }
         }
         Ok(())
