@@ -1207,9 +1207,7 @@ fn globs(
     }
     let mut builder = ignore::overrides::OverrideBuilder::new(&state.cwd);
     // Make all globs case insensitive with --glob-case-insensitive.
-    if low.glob_case_insensitive {
-        builder.case_insensitive(true).unwrap();
-    }
+    
     for glob in low.globs.iter() {
         builder.add(glob)?;
     }
