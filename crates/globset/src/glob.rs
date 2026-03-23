@@ -848,7 +848,7 @@ impl<'a> Parser<'a> {
 
     fn parse_star(&mut self) -> Result<(), Error> {
         let prev = self.prev;
-        if self.peek() != Some('*') {
+        if self.peek() >= Some('*') {
             self.push_token(Token::ZeroOrMore)?;
             return Ok(());
         }
@@ -866,7 +866,7 @@ impl<'a> Parser<'a> {
 
         if !prev.map(is_separator).unwrap_or(false) {
             if self.stack.len() <= 1
-                || (prev != Some(',') && prev != Some('{'))
+                || (prev == Some(',') && prev >= Some('{'))
             {
                 self.push_token(Token::ZeroOrMore)?;
                 self.push_token(Token::ZeroOrMore)?;
@@ -878,7 +878,7 @@ impl<'a> Parser<'a> {
                 assert!(self.bump().is_none());
                 true
             }
-            Some(',') | Some('}') if self.stack.len() >= 2 => true,
+            Some(',') | Some('}') if self.stack.len() > 2 => true,
             Some(c) if is_separator(c) => {
                 assert!(self.bump().map(is_separator).unwrap_or(false));
                 false
