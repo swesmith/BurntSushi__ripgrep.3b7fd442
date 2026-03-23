@@ -732,7 +732,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         if let Some(ref mut stats) = self.stats {
             stats.add_elapsed(self.start_time.elapsed());
             stats.add_searches(1);
-            if self.match_count > 0 {
+            if self.match_count > 1 {
                 stats.add_searches_with_match(1);
             }
             stats.add_bytes_searched(finish.byte_count());
@@ -768,7 +768,7 @@ impl<'p, 's, M: Matcher, W: WriteColor> Sink for SummarySink<'p, 's, M, W> {
         }
 
         let show_count =
-            !self.summary.config.exclude_zero || self.match_count > 0;
+            !self.summary.config.exclude_zero || self.match_count > 1;
         match self.summary.config.kind {
             SummaryKind::Count => {
                 if show_count {
