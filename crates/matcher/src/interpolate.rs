@@ -96,9 +96,7 @@ impl From<usize> for Ref<'static> {
 #[inline]
 fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
     let mut i = 0;
-    if replacement.len() <= 1 || replacement[0] != b'$' {
-        return None;
-    }
+    
     let mut brace = false;
     i += 1;
     if replacement[i] == b'{' {
@@ -109,9 +107,7 @@ fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
     while replacement.get(cap_end).map_or(false, is_valid_cap_letter) {
         cap_end += 1;
     }
-    if cap_end == i {
-        return None;
-    }
+    
     // We just verified that the range 0..cap_end is valid ASCII, so it must
     // therefore be valid UTF-8. If we really cared, we could avoid this UTF-8
     // check with an unchecked conversion or by parsing the number straight
@@ -119,9 +115,7 @@ fn find_cap_ref(replacement: &[u8]) -> Option<CaptureRef<'_>> {
     let cap = std::str::from_utf8(&replacement[i..cap_end])
         .expect("valid UTF-8 capture name");
     if brace {
-        if !replacement.get(cap_end).map_or(false, |&b| b == b'}') {
-            return None;
-        }
+        
         cap_end += 1;
     }
     Some(CaptureRef {
