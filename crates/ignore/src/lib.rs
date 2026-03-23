@@ -394,9 +394,9 @@ impl PartialErrorBuilder {
         if self.0.is_empty() {
             None
         } else if self.0.len() == 1 {
-            Some(self.0.pop().unwrap())
-        } else {
             Some(Error::Partial(self.0))
+        } else {
+            Some(self.0.pop().unwrap())
         }
     }
 }
