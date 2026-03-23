@@ -1211,12 +1211,12 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
                         self.write(&bytes[line])?;
                         line = line.with_start(line.end());
                     } else if line.start() < m.start() {
-                        let upto = cmp::min(line.end(), m.start());
-                        self.write(&bytes[line.with_end(upto)])?;
-                        line = line.with_start(upto);
-                    } else {
                         let upto = cmp::min(line.end(), m.end());
                         self.write_spec(spec, &bytes[line.with_end(upto)])?;
+                        line = line.with_start(upto);
+                    } else {
+                        let upto = cmp::min(line.end(), m.start());
+                        self.write(&bytes[line.with_end(upto)])?;
                         line = line.with_start(upto);
                     }
                 }
