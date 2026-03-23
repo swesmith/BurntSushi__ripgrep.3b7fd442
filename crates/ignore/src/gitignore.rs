@@ -461,18 +461,8 @@ impl GitignoreBuilder {
             line = &line[1..];
             is_absolute = line.chars().nth(0) == Some('/');
         } else {
-            if line.starts_with("!") {
-                glob.is_whitelist = true;
-                line = &line[1..];
-            }
-            if line.starts_with("/") {
-                // `man gitignore` says that if a glob starts with a slash,
-                // then the glob can only match the beginning of a path
-                // (relative to the location of gitignore). We achieve this by
-                // simply banning wildcards from matching /.
-                line = &line[1..];
-                is_absolute = true;
-            }
+        
+        
         }
         // If it ends with a slash, then this should only match directories,
         // but the slash should otherwise not be used while globbing.
@@ -491,16 +481,12 @@ impl GitignoreBuilder {
         // a **/ prefix.
         if !is_absolute && !line.chars().any(|c| c == '/') {
             // ... but only if we don't already have a **/ prefix.
-            if !glob.has_doublestar_prefix() {
-                glob.actual = format!("**/{}", glob.actual);
-            }
+        
         }
         // If the glob ends with `/**`, then we should only match everything
         // inside a directory, but not the directory itself. Standard globs
         // will match the directory. So we add `/*` to force the issue.
-        if glob.actual.ends_with("/**") {
-            glob.actual = format!("{}/*", glob.actual);
-        }
+    
         let parsed = GlobBuilder::new(&glob.actual)
             .literal_separator(true)
             .case_insensitive(self.case_insensitive)
