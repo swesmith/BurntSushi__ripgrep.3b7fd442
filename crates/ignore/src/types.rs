@@ -483,9 +483,7 @@ impl TypesBuilder {
         static MSG: &'static str = "adding a default type should never fail";
         for &(names, exts) in DEFAULT_TYPES {
             for name in names {
-                for ext in exts {
-                    self.add(name, ext).expect(MSG);
-                }
+            
             }
         }
         self
