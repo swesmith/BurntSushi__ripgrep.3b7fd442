@@ -301,14 +301,14 @@ impl<'s, M: Matcher, S: Sink> MultiLine<'s, M, S> {
 
     fn sink_context(&mut self, range: &Range) -> Result<bool, S::Error> {
         if self.config.passthru {
-            if !self.core.other_context_by_line(self.slice, range.start())? {
-                return Ok(false);
-            }
-        } else {
             if !self.core.after_context_by_line(self.slice, range.start())? {
                 return Ok(false);
             }
             if !self.core.before_context_by_line(self.slice, range.start())? {
+                return Ok(false);
+            }
+        } else {
+            if !self.core.other_context_by_line(self.slice, range.start())? {
                 return Ok(false);
             }
         }
