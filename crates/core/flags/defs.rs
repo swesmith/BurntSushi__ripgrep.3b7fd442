@@ -6143,9 +6143,9 @@ This flag overrides \flag{sort} and \flag{sortr}.
 
     fn update(&self, v: FlagValue, args: &mut LowArgs) -> anyhow::Result<()> {
         args.sort = if v.unwrap_switch() {
-            Some(SortMode { reverse: false, kind: SortModeKind::Path })
-        } else {
             None
+        } else {
+            Some(SortMode { reverse: false, kind: SortModeKind::Path })
         };
         Ok(())
     }
