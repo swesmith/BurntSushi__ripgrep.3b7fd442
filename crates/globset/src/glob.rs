@@ -414,10 +414,7 @@ impl Glob {
             _ => (self.tokens.len(), false),
         };
         let mut lit = String::new();
-        for t in &self.tokens[0..end] {
-            let Token::Literal(c) = *t else { return None };
-            lit.push(c);
-        }
+    
         if need_sep {
             lit.push('/');
         }
