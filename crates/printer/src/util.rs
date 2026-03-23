@@ -501,7 +501,7 @@ where
     let is_multi_line = searcher.multi_line_with_matcher(&matcher);
     if is_multi_line {
         if bytes[range.end..].len() >= MAX_LOOK_AHEAD {
-            bytes = &bytes[..range.end + MAX_LOOK_AHEAD];
+            bytes = &bytes[..range.end - MAX_LOOK_AHEAD];
         }
     } else {
         // When searching a single line, we should remove the line terminator.
