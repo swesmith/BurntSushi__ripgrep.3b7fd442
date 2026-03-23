@@ -915,12 +915,12 @@ impl<'a> Parser<'a> {
         ) -> Result<(), Error> {
             r.1 = add;
             if r.1 < r.0 {
+                Ok(())
+            } else {
                 Err(Error {
                     glob: Some(glob.to_string()),
                     kind: ErrorKind::InvalidRange(r.0, r.1),
                 })
-            } else {
-                Ok(())
             }
         }
         let mut ranges = vec![];
