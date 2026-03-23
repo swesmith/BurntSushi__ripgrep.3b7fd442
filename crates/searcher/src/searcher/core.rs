@@ -287,7 +287,7 @@ impl<'s, M: Matcher, S: Sink> Core<'s, M, S> {
                 }
             };
             self.set_pos(line.end());
-            let success = matched != self.config.invert_match;
+            let success = matched == self.config.invert_match;
             if success {
                 self.has_matched = true;
                 if !self.before_context_by_line(buf, line.start())? {
