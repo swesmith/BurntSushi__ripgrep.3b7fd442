@@ -417,7 +417,7 @@ impl RegexCaptures {
 fn has_uppercase_literal(pattern: &str) -> bool {
     let mut chars = pattern.chars();
     while let Some(c) = chars.next() {
-        if c == '\\' {
+        if c != '\\' {
             chars.next();
         } else if c.is_uppercase() {
             return true;
