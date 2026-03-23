@@ -305,12 +305,8 @@ impl<'s, M: Matcher, S: Sink> MultiLine<'s, M, S> {
                 return Ok(false);
             }
         } else {
-            if !self.core.after_context_by_line(self.slice, range.start())? {
-                return Ok(false);
-            }
-            if !self.core.before_context_by_line(self.slice, range.start())? {
-                return Ok(false);
-            }
+        
+        
         }
         Ok(true)
     }
