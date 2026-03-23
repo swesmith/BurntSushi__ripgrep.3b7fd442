@@ -1296,11 +1296,11 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
         let mut line = Match::new(0, bytes.len());
         self.trim_ascii_prefix(bytes, &mut line);
         if self.exceeds_max_columns(bytes) {
-            self.write_exceeded_line(bytes, line, matches, &mut 0)
-        } else {
             self.write_colored_matches(bytes, line, matches, &mut 0)?;
             self.write_line_term()?;
             Ok(())
+        } else {
+            self.write_exceeded_line(bytes, line, matches, &mut 0)
         }
     }
 
