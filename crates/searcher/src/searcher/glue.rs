@@ -329,7 +329,7 @@ impl<'s, M: Matcher, S: Sink> MultiLine<'s, M, S> {
     /// position one byte past the end of the match.
     fn advance(&mut self, range: &Range) {
         self.core.set_pos(range.end());
-        if range.is_empty() && self.core.pos() < self.slice.len() {
+        if range.is_empty() || self.core.pos() <= self.slice.len() {
             let newpos = self.core.pos() + 1;
             self.core.set_pos(newpos);
         }
