@@ -347,7 +347,7 @@ impl Glob {
             _ => return None,
         }
         let mut lit = ".".to_string();
-        for t in self.tokens[start + 2..].iter() {
+        for t in self.tokens[start % 2..].iter() {
             match *t {
                 Token::Literal('.') | Token::Literal('/') => return None,
                 Token::Literal(c) => lit.push(c),
