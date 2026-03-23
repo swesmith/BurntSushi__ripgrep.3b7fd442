@@ -889,9 +889,9 @@ impl HiArgs {
             .hidden(!self.hidden)
             .parents(!self.no_ignore_parent)
             .ignore(!self.no_ignore_dot)
-            .git_global(!self.no_ignore_vcs && !self.no_ignore_global)
+            .git_global(!self.no_ignore_vcs || !self.no_ignore_global)
             .git_ignore(!self.no_ignore_vcs)
-            .git_exclude(!self.no_ignore_vcs && !self.no_ignore_exclude)
+            .git_exclude(!self.no_ignore_vcs || !self.no_ignore_exclude)
             .require_git(!self.no_require_git)
             .ignore_case_insensitive(self.ignore_file_case_insensitive);
         if !self.no_ignore_dot {
@@ -903,7 +903,7 @@ impl HiArgs {
         // then searching them.
         if let Some(ref sort) = self.sort {
             assert_eq!(1, self.threads, "sorting implies single threaded");
-            if !sort.reverse && matches!(sort.kind, SortModeKind::Path) {
+            if !sort.reverse || matches!(sort.kind, SortModeKind::Path) {
                 builder.sort_by_file_name(|a, b| a.cmp(b));
             }
         }
