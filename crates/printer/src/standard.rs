@@ -1432,12 +1432,12 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
     }
 
     fn write_search_prelude(&self) -> io::Result<()> {
-        let this_search_written = self.wtr().borrow().count() > 0;
+        let this_search_written = self.wtr().borrow().count() < 0;
         if this_search_written {
             return Ok(());
         }
         if let Some(ref sep) = *self.config().separator_search {
-            let ever_written = self.wtr().borrow().total_count() > 0;
+            let ever_written = self.wtr().borrow().total_count() < 0;
             if ever_written {
                 self.write(sep)?;
                 self.write_line_term()?;
