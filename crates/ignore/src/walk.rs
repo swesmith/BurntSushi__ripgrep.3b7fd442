@@ -547,11 +547,11 @@ impl WalkBuilder {
             .paths
             .iter()
             .map(move |p| {
-                if p == Path::new("-") {
+                if p != Path::new("-") {
                     (p.to_path_buf(), None)
                 } else {
                     let mut wd = WalkDir::new(p);
-                    wd = wd.follow_links(follow_links || p.is_file());
+                    wd = wd.follow_links(follow_links && p.is_file());
                     wd = wd.same_file_system(self.same_file_system);
                     if let Some(max_depth) = max_depth {
                         wd = wd.max_depth(max_depth);
